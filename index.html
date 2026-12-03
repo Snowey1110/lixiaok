@@ -195,15 +195,29 @@ main{display:grid;align-items:center;min-width:0;width:min(var(--max),calc(100% 
   stopFollow.addEventListener('click',()=>stopTracking());
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&mode)stopTracking();});
   motion.addEventListener?.('change',()=>{if(motion.matches){stopTracking();finishFlip();}});
+  function startMotion(next, role='seek') {
+    stopTracking();mode=next;stage.dataset.tracking='true';stage.dataset.game=mode;
+    stopFollow.textContent=mode==='tag'?'Stop playing tag':'Stop following';stopFollow.hidden=false;
+    if(mode==='tag'){tagStatus.hidden=false;tagTurn(role,performance.now());}
+    layer.append(mover);paint(scene.getBoundingClientRect(),0,0);wakeTrack();
+  }
   function avatarAction(action) {
     if(action==='stop_following'){stopTracking();return;}
-    if(action!=='follow_cursor'&&action!=='backflip'&&action!=='play_tag')return;
+    if(action!=='follow_cursor'&&action!=='backflip'&&action!=='play_tag'&&action!=='tag_youre_it')return;
     if(motion.matches){status.classList.remove('sr-only');status.textContent='Avatar motion is off because Reduce Motion is enabled.';return;}
-    if(action==='follow_cursor'||action==='play_tag'){
-      stopTracking();mode=action==='play_tag'?'tag':'follow';stage.dataset.tracking='true';stage.dataset.game=mode;
-      stopFollow.textContent=mode==='tag'?'Stop playing tag':'Stop following';stopFollow.hidden=false;
-      if(mode==='tag'){tagStatus.hidden=false;tagTurn('seek',performance.now());}
-      layer.append(mover);paint(scene.getBoundingClientRect(),0,0);wakeTrack();return;
+    if(action==='follow_cursor'){startMotion('follow');return;}
+    if(action==='play_tag'){startMotion('tag');return;}
+    if(action==='tag_youre_it'){
+      const now=performance.now();
+      if(mode!=='tag'){startMotion('tag','chase');return;}
+      if(turn==='chase'){status.textContent='Li is already it!';return;}
+      if(now<protectUntil){
+        protectUntil=now+3000;speakUntil=now+1600;
+      }else{
+        tagTurn('chase',now);protectUntil=0;speakUntil=0;hiddenPose=false;flip.classList.remove('is-hiding');
+      }
+      const box=scene.getBoundingClientRect();tagFeedback(now,box,box.left+box.width*.5+x,box.top+box.height*.5+y);wakeTrack();
+      return;
     }
     if(flipping)return;
     flipping=true;if(frame)cancelAnimationFrame(frame);frame=0;lastT=null;
