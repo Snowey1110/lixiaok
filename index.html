@@ -306,8 +306,15 @@ main{display:grid;align-items:center;min-width:0;width:min(var(--max),calc(100% 
     status.classList.toggle('sr-only',state);
     status.textContent=state?'Thinking…':'';
   }
+  function isVerbalTag(message) {
+    // Match only the in-round tag utterances accepted by avatar_dispatch.
+    const normalized=message.normalize('NFKC').toLowerCase().trim();
+    return /^(?:tag[,\s]+(?:(?:you['’]re|you are|your) it)|you['’]re it)[.!?]*$/u.test(normalized)
+      || /^(?:抓到你了|捉到你了)[,\s]*(?:轮到你(?:抓|追)我(?:了)?)?[。.!?！？]*$/u.test(normalized);
+  }
   async function run(message) {
     message=message.trim();if(!secure||pending||!message||message.length>600)return;
+    if (mode==='tag' && !isVerbalTag(message)) { stopTracking(); finishFlip(); }
     const context=history.slice(-4);
     append('user',message);question.value='';busy(true);
     let action=null;
