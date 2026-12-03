@@ -1,0 +1,11 @@
+/* Same-origin link navigation. Unsupported browsers keep normal links. */
+@view-transition { navigation: auto; }
+::view-transition-group(root) { animation-duration: 300ms; }
+::view-transition-old(root) { animation: 150ms ease-in both portfolio-exit; }
+::view-transition-new(root) { animation: 290ms cubic-bezier(.22,1,.36,1) 28ms both portfolio-enter; }
+@keyframes portfolio-exit { to { opacity: 0; transform: translateY(-5px); } }
+@keyframes portfolio-enter { from { opacity: 0; transform: translateY(9px); } }
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
+  ::view-transition-group(root), ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
+}
