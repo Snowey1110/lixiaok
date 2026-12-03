@@ -3,25 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#101720">
+<meta name="theme-color" content="#f4f6f5">
 <meta name="description" content="Ask about Lixiao Kuang's work in applied AI, robotics field engineering, and game development.">
 <link rel="canonical" href="https://lixiaok.com/">
-<title>Ask about my work | Lixiao Kuang</title>
+<title>Lixiao - AI | Lixiao Kuang</title>
 <style>
-:root{color-scheme:dark;--bg:#101720;--panel:#18242e;--ink:#faf6ec;--muted:#b9c6cd;--line:#394958;--accent:#ffc08d;--accent-ink:#27170d;--max:830px}
-*{box-sizing:border-box}body{margin:0;min-height:100svh;display:grid;grid-template-rows:auto 1fr auto;background:radial-gradient(ellipse at 68% 0%,#293e4e 0%,transparent 58%),var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,sans-serif}
-a{color:inherit}button,textarea{font:inherit}button[disabled]{cursor:not-allowed;opacity:.55}a:focus-visible,button:focus-visible,textarea:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
-.site-head{border-bottom:1px solid #3a4b57}.site-nav{display:flex;align-items:center;justify-content:space-between;gap:16px;width:min(1120px,calc(100% - 44px));margin:auto;min-height:70px}.brand{color:var(--ink);font-size:1.15rem;font-weight:750;letter-spacing:-.04em;text-decoration:none}.contact{font-weight:650;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:7px;padding:.48rem .82rem}.contact:hover,.contact:focus-visible{border-color:var(--accent)}
-main{width:min(var(--max),calc(100% - 36px));margin:clamp(26px,7vh,80px) auto 25px;min-width:0}
-.assistant{border:1px solid #455866;background:var(--panel);border-radius:18px;box-shadow:0 28px 90px #05080d61;overflow:hidden}
-.panel-head{padding:clamp(20px,5vw,38px) clamp(18px,5vw,40px) 20px}.kicker{margin:0 0 10px;font:600 .74rem/1.5 ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
-h1{font-size:clamp(2rem,5.2vw,3.7rem);letter-spacing:-.063em;line-height:1.05;margin:0 0 10px;overflow-wrap:anywhere}.intro{margin:0;color:var(--muted);max-width:52ch}
-.transcript{overflow:auto;scrollbar-gutter:stable;overscroll-behavior:contain;max-height:min(46vh,480px);padding:0 clamp(16px,4.7vw,40px);display:flex;flex-direction:column;gap:12px}.transcript:empty,.prompts[hidden]{display:none}
-.message{margin:0;max-width:min(90%,64ch);padding:11px 15px;border-radius:13px;border:1px solid #455667;background:#202f3c;overflow-wrap:anywhere;white-space:pre-wrap}.message:last-child{margin-bottom:10px}.message.user{align-self:flex-end;background:#3c312c;border-color:#936549}.message.assistant-reply{align-self:flex-start}.message .sender{display:block;margin-bottom:4px;color:#e7c8ae;font-size:.76rem;letter-spacing:.04em;font-weight:700}.message a{color:#ffd4ad}.sources{display:flex;flex-wrap:wrap;gap:5px 11px;margin-top:7px;padding-top:6px;border-top:1px solid #58636b;font-size:.86rem}.status{min-height:1.35em;margin:0;color:#eac39f;font-size:.81rem}
-.prompts{display:flex;flex-wrap:wrap;gap:8px;padding:0 clamp(18px,5vw,40px) 18px}.prompt{background:transparent;color:#e9eef0;border:1px solid #4a6070;border-radius:999px;padding:7px 11px;font-size:.86rem;cursor:pointer}.prompt:hover{background:#253947;border-color:var(--accent)}
-.composer{border-top:1px solid var(--line);padding:14px clamp(18px,5vw,40px) 18px;background:#151f29}.input-row{display:flex;gap:10px;align-items:center}.input-row textarea{min-width:0;width:100%;max-height:112px;resize:vertical;min-height:48px;align-content:center;border:1px solid #586975;border-radius:10px;background:#101923;color:var(--ink);padding:10px 12px}.input-row textarea::placeholder{color:#a8b5bf}.send{flex:none;border:0;border-radius:9px;background:var(--accent);color:var(--accent-ink);min-height:48px;padding:0 15px;font-weight:750;cursor:pointer}.send:hover:not(:disabled){background:#ffdbbb}
-.composer-bottom{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-top:8px}.reset{flex:none;background:none;color:var(--muted);border:0;text-decoration:underline;text-underline-offset:3px;padding:5px 1px;cursor:pointer;font-size:.81rem}.notice{margin:10px 0 0;color:var(--muted);font-size:.79rem}.foot{width:min(var(--max),calc(100% - 36px));margin:0 auto 18px;color:var(--muted);font-size:.8rem;text-align:center}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-@media(max-width:530px){.site-nav{min-height:59px}.panel-head{padding-bottom:15px}.prompts{gap:6px;padding-bottom:14px}.prompt{font-size:.8rem}.message{max-width:96%;font-size:.92rem}.input-row{gap:7px}.send{padding:0 11px}}
+:root{color-scheme:light;--ink:#242a2d;--muted:#5b6469;--line:#e0e3e4;--green:#334b42;--max:760px}
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;min-height:100svh;display:grid;grid-template-rows:auto minmax(0,1fr) auto;color:var(--ink);background:radial-gradient(ellipse at 50% 42%,#e8efeb 0%,#f4f6f5 45%,#fafafa 75%);font:16px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,textarea{font:inherit}a{color:inherit}button{cursor:pointer}button:disabled{cursor:not-allowed;opacity:.5}:focus-visible{outline:2px solid var(--green);outline-offset:4px}
+.site-nav{width:min(1300px,calc(100% - 44px));min-height:68px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{font-size:1rem;letter-spacing:-.02em;font-weight:650;text-decoration:none}.contact{color:var(--green);border:1px solid #dce1df;background:#fffc;border-radius:999px;padding:7px 14px;font-size:.88rem;font-weight:600;text-decoration:none}.contact:hover{background:#fff;border-color:#afbcb6}
+main{display:grid;align-items:center;min-width:0;width:min(var(--max),calc(100% - 32px));margin:0 auto}.assistant{display:grid;gap:clamp(14px,3vh,24px);padding:12px 0 24px}
+.stage{display:grid;justify-items:center;isolation:isolate;gap:7px;min-width:0;padding-top:8px}.avatar-name{order:0;font-size:.79rem;letter-spacing:.045em;font-weight:650;color:var(--green)}.scene{width:clamp(132px,27vw,192px);aspect-ratio:1;position:relative;display:grid;place-items:center}.scene::before{position:absolute;content:"";inset:12%;border-radius:50%;background:radial-gradient(circle,#d6e3db 0,transparent 73%);z-index:-1}.scene::after{position:absolute;content:"";left:34%;right:34%;bottom:7%;height:8%;border-radius:50%;background:#496c5640;filter:blur(5px);z-index:-1}.sprite{width:100%;height:100%;overflow:visible}.pose{display:none}.stage[data-pose=idle] .idle,.stage[data-pose=wave] .waving,.stage[data-pose=think] .thinking{display:block}.wave-hand{transform-origin:51px 29px;animation:wave-hand .38s steps(4,end) 4 alternate}.thinking{transform-origin:32px 58px;animation:ponder 2.2s ease-in-out infinite}.greeting,.think-label{display:block;position:relative;width:max-content;max-width:100%;margin:0;border:1px solid #dce4df;background:#fff;border-radius:18px;box-shadow:0 7px 26px #293c300c;padding:10px 17px;letter-spacing:-.02em;font-size:clamp(1.03rem,2.9vw,1.28rem);font-weight:625;text-align:center}.greeting::before,.think-label::before{content:"";position:absolute;left:calc(50% - 5px);top:-6px;width:9px;height:9px;transform:rotate(45deg);background:#fff;border-left:1px solid #dce4df;border-top:1px solid #dce4df}.think-label{display:none;font-size:.87rem;font-weight:620;color:var(--green);padding:7px 13px}.stage[data-pose=think] .think-label{display:block}.stage[data-pose=think] .greeting,.stage[data-started=true] .greeting{display:none}.stage[data-started=true] .scene{width:clamp(72px,22vh,116px)}.stage[data-started=true]{gap:3px}
+.transcript{overflow:auto;scrollbar-gutter:stable;overscroll-behavior:contain;max-height:min(43svh,475px);padding:4px 12px 4px 0;display:flex;flex-direction:column;gap:17px}.transcript:empty{display:none}.message{max-width:min(91%,68ch);padding:10px 15px;border-radius:17px;overflow-wrap:anywhere;white-space:pre-wrap}.message.user{align-self:flex-end;background:#e3eae6}.message.assistant-reply{align-self:flex-start}.sender{display:block;margin:0 0 3px;color:var(--green);font-weight:680;font-size:.77rem}.sources{display:flex;flex-wrap:wrap;gap:8px;margin-top:9px}.sources a{background:#fff;color:var(--green);border:1px solid #d6e0da;border-radius:999px;padding:4px 10px;font-size:.8rem;text-decoration:none}.sources a:hover{border-color:var(--green)}
+.composer{width:100%;min-width:0}.input-row{display:flex;align-items:flex-end;gap:10px;padding:8px 9px 8px 17px;background:#fff;border:1px solid #dce1df;border-radius:25px;box-shadow:0 6px 26px #20332a0c;transition:box-shadow .18s,border-color .18s}.input-row:focus-within{border-color:#b3c2b9;box-shadow:0 8px 31px #20332a15}.input-row textarea{min-width:0;width:100%;min-height:38px;max-height:132px;field-sizing:content;resize:none;background:none;border:0;color:var(--ink);padding:7px 0;outline:none}.input-row textarea::placeholder{color:#656e72}.send{flex:none;display:grid;place-items:center;width:38px;height:38px;border:0;border-radius:50%;background:var(--green);color:#fff}.send:hover:not(:disabled){background:#243b32}.composer-bottom{display:flex;justify-content:space-between;align-items:baseline;min-height:22px;gap:10px;padding:5px 9px 0}.status{font-size:.78rem;color:var(--muted);margin:0}.reset{border:0;background:none;color:var(--muted);padding:0;white-space:nowrap;font-size:.78rem;text-decoration:underline;text-underline-offset:3px}.foot{margin:0 auto 16px;padding:0 16px;color:var(--muted);font-size:.76rem;text-align:center}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@keyframes wave-hand{0%{transform:rotate(-14deg)}100%{transform:rotate(15deg)}}@keyframes ponder{0%,100%{transform:rotate(0deg)}50%{transform:rotate(-2deg)}}
+@media(max-width:540px){.site-nav{min-height:55px;width:calc(100% - 32px)}.assistant{padding-bottom:8px}.message{padding:8px 12px}.transcript{max-height:39svh}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 <link rel="stylesheet" href="page-transition.css">
 </head>
@@ -29,18 +25,24 @@ h1{font-size:clamp(2rem,5.2vw,3.7rem);letter-spacing:-.063em;line-height:1.05;ma
 <header class="site-head"><nav class="site-nav" aria-label="Site navigation"><a class="brand" href="./" aria-current="page">Lixiao Kuang</a><a class="contact" href="contact/">Contact</a></nav></header>
 <main>
 <section class="assistant" aria-labelledby="assistant-title">
-<header class="panel-head"><p class="kicker">Lixiao - AI</p><h1 id="assistant-title">Ask about my work.</h1><p class="intro">Ask this AI guide about Lixiao’s projects and experience. It uses public portfolio information and can point you to the relevant page.</p></header>
+<div class="stage" id="stage" data-pose="wave" data-started="false">
+<h1 class="sr-only" id="assistant-title">Lixiao - AI</h1><span class="avatar-name" aria-hidden="true">Lixiao - AI</span>
+<div class="scene"><svg class="sprite" viewBox="0 0 64 64" aria-hidden="true" shape-rendering="crispEdges">
+<defs><image id="li-frame" href="data:image/png;base64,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" width="64" height="64" style="image-rendering:pixelated"/><clipPath id="li-raised-clip"><path d="M0 0H64V31H41V34H39V39H38V45H64V64H0Z"/></clipPath></defs>
+<g class="pose idle"><use href="#li-frame"/></g>
+<g class="pose waving"><use href="#li-frame" clip-path="url(#li-raised-clip)"/><path fill="#191e24" d="M37 29h5v3h3v2h3v-8h6v10h-2v3h-6v-2h-4v-2h-5z"/><path fill="#777e70" d="M38 30h3v3h3v2h4v-2h4v3h-2v2h-4v-2h-4v-2h-4z"/><path fill="#93968a" d="M40 31h1v2h3v2h4v-2h2v2h-2v2h-3v-1h-3v-2h-2z"/><g class="wave-hand"><path fill="#191e24" d="M47 30v-4h-1v-3h2v-4h2v2h1v-3h2v2h2v2h2v6h-2v3h-7v-1z"/><path fill="#e2ab88" d="M48 26h1v-5h1v3h2v-4h1v4h2v-1h1v4h-2v3h-5v-2h-1z"/><path fill="#f3c6a1" d="M50 26h4v2h-1v1h-3z"/></g></g>
+<g class="pose thinking"><use href="#li-frame" clip-path="url(#li-raised-clip)"/><path fill="#191e24" d="M38 27h4v4h1v3h-2v2h-5v-2h-3v-3h-2v-5h6z"/><path fill="#777e70" d="M38 29h3v3h1v2h-2v1h-4v-2h-3v-4h4v2h3z"/><path fill="#93968a" d="M37 30h2v2h2v2h-4v-2h-2v-2z"/><path fill="#191e24" d="M30 24h2v-2h3v2h2v4h-2v2h-4v-2h-1z"/><path fill="#e2ab88" d="M31 25h2v-2h2v3h1v2h-2v1h-2v-2h-1z"/><path fill="#f3c6a1" d="M32 25h3v2h-3z"/></g></svg></div>
+<p class="greeting">Hi, ask me anything!</p><p class="think-label" aria-hidden="true">Thinking…</p>
+</div>
 <div class="transcript" id="transcript" role="log" aria-live="polite" aria-label="Conversation" tabindex="0"></div>
-<div class="prompts" aria-label="Suggested questions"><button type="button" class="prompt">What AI projects has Lixiao built?</button><button type="button" class="prompt">What did Lixiao do in robotics?</button><button type="button" class="prompt">Where can I see Lixiao’s games?</button></div>
 <form class="composer" id="composer">
 <label for="question" class="sr-only">Ask a question</label>
-<div class="input-row"><textarea id="question" name="question" rows="1" maxlength="600" required placeholder="Ask about projects, experience, or games"></textarea><button id="send" class="send" type="submit">Send</button></div>
+<div class="input-row"><textarea id="question" name="question" rows="1" maxlength="600" required placeholder="Ask anything…" aria-describedby="privacy-note"></textarea><button id="send" class="send" type="submit" aria-label="Send message"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
 <div class="composer-bottom"><p class="status" id="status" role="status"></p><button class="reset" id="reset" type="button" hidden>Clear chat</button></div>
-<p class="notice">AI may make mistakes. Please don’t share private or sensitive information.</p>
 </form>
 </section>
 </main>
-<footer class="foot">Lixiao Kuang · Seattle, Washington</footer>
+<footer id="privacy-note" class="foot">Please don’t share private information.</footer>
 <script>
 (() => {
   'use strict';
@@ -48,14 +50,15 @@ h1{font-size:clamp(2rem,5.2vw,3.7rem);letter-spacing:-.063em;line-height:1.05;ma
   const transcript=document.querySelector('#transcript'), composer=document.querySelector('#composer'), question=document.querySelector('#question');
   const send=document.querySelector('#send'), reset=document.querySelector('#reset'), status=document.querySelector('#status');
   const known=new Map([['/ai/','Applied AI projects'],['/engineer/','Project Engineering'],['/games/','Game portfolio'],['/contact/','Contact Lixiao']]);
-  const suggestions=document.querySelector('.prompts'), prompts=[...suggestions.querySelectorAll('.prompt')];
+  const stage=document.querySelector('#stage');
+  const motion=matchMedia('(prefers-reduced-motion: reduce)');
+  if(motion.matches)stage.dataset.pose='idle';
+  setTimeout(()=>{if(stage.dataset.pose==='wave')stage.dataset.pose='idle';},1550);
   let history=[],pending=false;
   const secure=location.protocol==='https:' || location.hostname==='127.0.0.1' || location.hostname==='localhost';
-  if(!secure){send.disabled=true;question.disabled=true;for(const p of prompts)p.disabled=true;status.textContent='Chat requires the secure HTTPS site.';}
-  function offerLinks(message,answer,sources) {
+  if(!secure){send.disabled=true;question.disabled=true;status.textContent='Chat requires the secure HTTPS site.';}
+  function offerLinks(sources) {
     const links=new Set();
-    const raw=String(message)+' '+String(answer);
-    for(const [{exp,path}] of [[{exp:/\b(?:applied ai|AI projects?|workbench|quotation|AGV copilot|training academy|PO tracker)\b|人工智能|报价|AI项目/i,path:'/ai/'}],[{exp:/\b(?:project engineer(?:ing)?|robotics|field work|commission(?:ing)?|acceptance test)\b|机器人|现场|项目工程/i,path:'/engineer/'}],[{exp:/\b(?:games?|game development|unity)\b|游戏/i,path:'/games/'}],[{exp:/\b(?:contact|reach(?: out)?|email)\b|联系/i,path:'/contact/'}]]) if(exp.test(raw))links.add(path);
     for (const entry of (Array.isArray(sources)?sources.slice(0,6):[])) {
       try { const u=new URL(entry.url,'https://lixiaok.com'); const path=u.pathname.replace(/\/+$/,'')+'/';
         if (u.origin==='https://lixiaok.com' && known.has(path)) links.add(path);
@@ -75,13 +78,14 @@ h1{font-size:clamp(2rem,5.2vw,3.7rem);letter-spacing:-.063em;line-height:1.05;ma
   }
   function busy(state) {
     pending=state;send.disabled=state;reset.disabled=state;transcript.setAttribute('aria-busy',String(state));
-    for(const p of prompts)p.disabled=state;
+    stage.dataset.pose=state?'think':'idle';
+    status.classList.toggle('sr-only',state);
     status.textContent=state?'Thinking…':'';
   }
   async function run(message) {
     message=message.trim();if(!secure||pending||!message||message.length>600)return;
     const context=history.slice(-4);
-    append('user',message);question.value='';suggestions.hidden=true;busy(true);
+    append('user',message);question.value='';stage.dataset.started='true';busy(true);
     const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),65000);
     try{
       const response=await fetch(api,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message,history:context}),signal:controller.signal,credentials:'omit',referrerPolicy:'no-referrer'});
@@ -90,18 +94,17 @@ h1{font-size:clamp(2rem,5.2vw,3.7rem);letter-spacing:-.063em;line-height:1.05;ma
       const data=await response.json();
       if(typeof data.reply!=='string'||!data.reply.trim())throw new Error('offline');
       const reply=data.reply.trim().slice(0,3000);
-      append('assistant',reply,offerLinks(message,reply,data.sources));
+      append('assistant',reply,offerLinks(data.sources));
       history.push({role:'user',content:message},{role:'assistant',content:reply.slice(0,600)});
       history=history.slice(-4);
     }catch(error){
-      append('assistant',error.message==='busy'?'The AI is handling another request. Try again in a moment.':'The AI is unavailable right now. Please try again in a moment.',offerLinks(message,'',[]));
+      append('assistant',error.message==='busy'?'The AI is handling another request. Try again in a moment.':'The AI is unavailable right now. Please try again in a moment.');
       if(!question.value)question.value=message;
     }finally{clearTimeout(timer);busy(false);}
   }
   composer.addEventListener('submit',e=>{e.preventDefault();run(question.value);});
   question.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();composer.requestSubmit();}});
-  for(const b of prompts)b.addEventListener('click',()=>run(b.textContent));
-  reset.addEventListener('click',()=>{if(pending)return;history=[];transcript.replaceChildren();question.value='';reset.hidden=true;suggestions.hidden=false;question.focus();});
+  reset.addEventListener('click',()=>{if(pending)return;history=[];transcript.replaceChildren();question.value='';reset.hidden=true;stage.dataset.started='false';stage.dataset.pose='idle';question.focus();});
 })();
 </script>
 </body>
