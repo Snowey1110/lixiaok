@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta name="robots" content="noindex,nofollow">
+  <meta charset="UTF-8">
+  <title>Contact Me | Lixiao Kuang</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Orbitron:wght@600&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  
+</head>
+<body>
+  <div id="particles-js"></div>
+  <nav class="game-nav">
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="../">Portfolio</a></li>
+      <li><a href="projects.html">Experiences</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+  <main class="fade-in">
+    <section class="contact-section">
+      <h2>Contact Me</h2>
+      <p>Want to connect? Send a message below. I'll get back to you as soon as I can!</p>
+
+      <form method="POST" class="contact-form">
+        <label for="name">Name</label>
+        <input type="text" id="name" name="name" required>
+
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" required>
+
+        <label for="message">Message</label>
+        <textarea id="message" name="message" rows="6" required></textarea>
+
+        <button type="button" disabled class="btn">Send Message</button>
+      <small>The contact form is currently unavailable.</small></form>
+    </section>
+  </main>
+  <footer>
+    <p>© 2024 Lixiao Kuang</p>
+  </footer>
+  <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+  <script src="js/particles-init.js"></script>
+  <script src="js/fadein.js"></script>
+<script>if(location.protocol==='file:'){for(const a of document.querySelectorAll('a[href]')){const h=a.getAttribute('href');if(/^(?!https?:|\/\/)[\w./-]*\/$/.test(h)){a.setAttribute('href',h+'index.html')}}}</script><script>document.addEventListener("submit",e=>e.preventDefault());</script></body>
+</html>
