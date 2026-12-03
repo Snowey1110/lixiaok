@@ -26,7 +26,7 @@ main{display:grid;align-items:center;min-width:0;width:min(var(--max),calc(100% 
 @media(max-width:600px),(pointer:coarse){html{overflow-x:clip}.stage[data-tracking=true] .avatar-field{min-height:clamp(170px,31svh,280px)}.stage[data-tracking=true] .touch-plane{display:block;position:absolute;inset:0;touch-action:none;overscroll-behavior:none;border-radius:20px;z-index:3}.stage[data-tracking=true][data-game=tag] .touch-plane{border:1px dashed #252525;background:#ffffff04}}
 
 .tag-timer{position:fixed;top:max(64px,calc(env(safe-area-inset-top) + 49px));left:50%;transform:translateX(-50%);z-index:7;pointer-events:none;display:grid;justify-items:center;gap:1px;min-width:132px;background:#171717;border:1px solid #454545;color:#eee;border-radius:14px;padding:5px 13px 6px;box-shadow:0 5px 25px #000b;font-size:.72rem;white-space:nowrap}.tag-timer strong{font-size:1.6rem;line-height:1.15;font-variant-numeric:tabular-nums}
-.avatar-bubble{position:absolute;bottom:93%;left:50%;transform:translateX(-50%);pointer-events:none;z-index:3;width:max-content;max-width:min(155px,48vw);border-radius:11px;padding:6px 8px;border:1px solid #484848;background:#181818;color:#f6f6f6;font-size:.71rem;white-space:normal;line-height:1.3;text-align:center;box-shadow:0 4px 13px #0008}.avatar-bubble.below{bottom:auto;top:94%}.avatar-flip.is-hiding{transform:translateY(12%) scaleY(.64) scaleX(1.04);transform-origin:50% 88%;clip-path:inset(0 0 20% round 4px);opacity:.65;transition:transform .17s ease,opacity .17s ease}.avatar-motion:has(.is-hiding)::after{content:"";position:absolute;bottom:9%;left:19%;right:19%;height:16%;border-radius:60%;background:#15191b;border-top:1px solid #272a2e;pointer-events:none;}
+.avatar-bubble{position:absolute;bottom:93%;left:50%;transform:translateX(-50%);pointer-events:none;z-index:3;width:max-content;max-width:min(155px,48vw);border-radius:11px;padding:6px 8px;border:1px solid #484848;background:#181818;color:#f6f6f6;font-size:.71rem;white-space:normal;line-height:1.3;text-align:center;box-shadow:0 4px 13px #0008}.avatar-bubble.below{bottom:auto;top:94%}.avatar-flip.is-hiding .sprite{clip-path:none}.avatar-flip.is-hiding .run-sprite,.avatar-flip.is-hiding .pose:not(.crouch){display:none}.avatar-flip.is-hiding .crouch{display:block;animation:crouch-in 205ms cubic-bezier(.23,.72,.4,1) both}.avatar-flip.is-rising .pose.idle{animation:crouch-out 145ms ease-out both}.crouch{transform-origin:32px 57px}@keyframes crouch-in{from{transform:translateY(-5px)}72%{transform:translateY(1px)}to{transform:translateY(0)}}@keyframes crouch-out{from{transform:translateY(4px)}to{transform:translateY(0)}}
 </style>
 <link rel="stylesheet" href="page-transition.css">
 </head>
@@ -37,10 +37,22 @@ main{display:grid;align-items:center;min-width:0;width:min(var(--max),calc(100% 
 <div class="stage" id="stage" data-pose="wave" data-started="false">
 <h1 class="sr-only" id="assistant-title">Lixiao - AI</h1><span class="avatar-name" aria-hidden="true">Lixiao - AI</span>
 <div class="avatar-field"><div class="scene"><div class="avatar-motion"><div class="avatar-flip"><svg class="sprite" viewBox="0 0 64 64" aria-hidden="true" shape-rendering="crispEdges">
-<defs><image id="li-frame" href="data:image/png;base64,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" width="64" height="64" style="image-rendering:pixelated"/><clipPath id="li-raised-clip"><path d="M0 0H64V31H41V34H39V39H38V45H64V64H0Z"/></clipPath></defs>
+<defs><image id="li-frame" href="data:image/png;base64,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" width="64" height="64" style="image-rendering:pixelated"/><clipPath id="li-crouch-head"><rect x="17" y="4" width="29" height="24"/></clipPath><clipPath id="li-raised-clip"><path d="M0 0H64V31H41V34H39V39H38V45H64V64H0Z"/></clipPath></defs>
 <g class="pose idle"><use href="#li-frame"/><path fill="#e8b492" d="M29 23h1v1h4v-1h1v2h-1v1h-5z"/><path fill="#f0c09e" d="M30 24h4v1h-4z"/><path fill="#a66a5b" d="M31 23h2v1h-2z"/></g>
 <g class="pose waving"><use href="#li-frame" clip-path="url(#li-raised-clip)"/><path fill="#e8b492" d="M29 23h1v1h4v-1h1v2h-1v1h-5z"/><path fill="#f0c09e" d="M30 24h4v1h-4z"/><path fill="#a66a5b" d="M31 23h2v1h-2z"/><path fill="#20252a" d="M37 29h4v2h2v2h2v-3h4v5h-1v2h-5v-1h-3v-2h-3z"/><path fill="#777e70" d="M38 30h3v2h2v2h3v-3h2v4h-1v1h-3v-1h-3v-2h-3z"/><path fill="#a1a89a" d="M39 31h1v2h2v1h2v1h-2v-1h-2v-1h-1z"/><g class="wave-hand"><path fill="#191e24" d="M44 31v-2h-1v-2h1v-1h1v-2h4v1h1v4h-1v2h-1v2h-3v-2z"/><path fill="#e2ab88" d="M45 31v-2h-1v-2h2v-2h3v4h-1v2h-1v1h-2z"/><path fill="#f3c6a1" d="M46 26h2v3h-2z"/></g></g>
-<g class="pose thinking"><use href="#li-frame" clip-path="url(#li-raised-clip)"/><path fill="#e8b492" d="M29 23h1v1h4v-1h1v2h-1v1h-5z"/><path fill="#f0c09e" d="M30 24h4v1h-4z"/><path fill="#a66a5b" d="M31 23h2v1h-2z"/><path fill="#22292c" d="M38 29h3v-1h2v-5h4v7h-1v3h-3v2h-5z"/><path fill="#7e887a" d="M39 30h3v-1h2v-4h2v5h-1v2h-3v2h-3z"/><path fill="#a1a89a" d="M40 31h3v-1h1v1h-1v1h-3z"/><path fill="#26262d" d="M42 25v-2h-1v-2h-2v-2h1v-1h3v1h2v2h1v4h-1v1h-2v-1z"/><path fill="#e6b392" d="M42 24v-2h-1v-2h-1v-1h2v1h2v2h1v2h-1v1h-1v-1z"/></g></svg><div class="run-sprite" aria-hidden="true"></div></div><div class="avatar-bubble" hidden>Hey, You need to give me some time!</div></div></div><div class="touch-plane" aria-hidden="true"></div></div>
+<g class="pose thinking"><use href="#li-frame" clip-path="url(#li-raised-clip)"/><path fill="#e8b492" d="M29 23h1v1h4v-1h1v2h-1v1h-5z"/><path fill="#f0c09e" d="M30 24h4v1h-4z"/><path fill="#a66a5b" d="M31 23h2v1h-2z"/><path fill="#22292c" d="M38 29h3v-1h2v-5h4v7h-1v3h-3v2h-5z"/><path fill="#7e887a" d="M39 30h3v-1h2v-4h2v5h-1v2h-3v2h-3z"/><path fill="#a1a89a" d="M40 31h3v-1h1v1h-1v1h-3z"/><path fill="#26262d" d="M42 25v-2h-1v-2h-2v-2h1v-1h3v1h2v2h1v4h-1v1h-2v-1z"/><path fill="#e6b392" d="M42 24v-2h-1v-2h-1v-1h2v1h2v2h1v2h-1v1h-1v-1z"/></g><g class="pose crouch">
+  <path fill="#171d23" d="M27 37h10v2h3v3h3v4h2v6h-2v2h2v3h-2v1H32v-2h-1v2H20v-1h-2v-3h2v-2h-1v-6h2v-4h3v-3h3z"/>
+  <path fill="#363e40" d="M26 39h12v2h2v5h-2v2h-4v4h-5v-4h-5v-2h-2v-3h2v-2h2z"/>
+  <path fill="#748071" d="M25 40h4v2h-1v5h-4v-2h-1v-2h2z M34 41h4v2h2v3h-2v1h-4v-3h-1z"/>
+  <path fill="#a29f83" d="M27 40h2v2h-1v2h-1z M35 41h2v2h1v2h-2v-2h-1z"/>
+  <path fill="#262732" d="M23 45h4v1h2v3h3v-1h2v-2h2v-1h4v2h2v4h-2v3h-5v1h-7v-1h-6v-2h-2v-4h1v-2h2z"/>
+  <path fill="#4c4a55" d="M23 46h3v1h2v3h-1v2h-5v-1h-1v-3h2z M37 46h3v2h1v3h-2v1h-4v-1h-1v-2h2v-2h1z"/>
+  <path fill="#686772" d="M23 47h3v1h1v1h-4z M37 47h2v1h1v1h-4v-1h1z"/>
+  <path fill="#999884" d="M21 53h6v1h1v2h-8v-2h1z M36 54h2v-1h5v1h1v2h-8z"/>
+  <path fill="#e6dbbe" d="M20 55h7v1h1v1h-8z M37 55h7v2h-8v-1h1z"/>
+  <path fill="#e5b38f" d="M22 47h3v1h1v2h-4v-1h-1v-1h1z M39 48h3v1h1v1h-1v1h-4v-2h1z"/>
+  <g transform="translate(0 13)"><use href="#li-frame" clip-path="url(#li-crouch-head)"/><path fill="#e8b492" d="M29 23h1v1h4v-1h1v2h-1v1h-5z"/><path fill="#f0c09e" d="M30 24h4v1h-4z"/><path fill="#a66a5b" d="M31 23h2v1h-2z"/></g>
+</g></svg><div class="run-sprite" aria-hidden="true"></div></div><div class="avatar-bubble" hidden>Hey, You need to give me some time!</div></div></div><div class="touch-plane" aria-hidden="true"></div></div>
 <p id="tag-status" class="tag-status" role="status" hidden></p><p class="greeting">Hi, ask me anything!</p><p class="think-label" aria-hidden="true">Thinking…</p>
 </div>
 <div class="transcript" id="transcript" role="log" aria-live="polite" aria-label="Conversation" tabindex="0"></div>
@@ -77,7 +89,7 @@ main{display:grid;align-items:center;min-width:0;width:min(var(--max),calc(100% 
   const timerValue=tagTimer.querySelector('strong'), say=mover.querySelector('.avatar-bubble');
   const smallArena=matchMedia('(max-width:600px),(pointer:coarse)');
   let mode='',pointer=null,frame=0,lastT=null,x=0,y=0,speed=0,stride=0,flipping=false,flipTimer=0;
-  let turn='', grace=0, roam=0, roamAt=0, protectUntil=0, speakUntil=0, wasClose=false, press=0,lastPress=0,hiddenPose=false;
+  let turn='', grace=0, roam=0, roamAt=0, protectionShown=false, protectUntil=0, speakUntil=0, wasClose=false, press=0,lastPress=0,hiddenPose=false;
   const clamp=(value,min,max)=>min>max?(min+max)/2:Math.min(max,Math.max(min,value));
   function area(box) {
     const wrap=document.documentElement, vp=window.visualViewport;
@@ -105,8 +117,9 @@ main{display:grid;align-items:center;min-width:0;width:min(var(--max),calc(100% 
   }
   function tagFeedback(t,box,ax,ay) {
     const remaining=Math.max(0,protectUntil-t);
-    tagTimer.hidden=mode!=='tag'||remaining<=0;
-    if(remaining>0){
+    if(remaining<=0)protectionShown=false;
+    tagTimer.hidden=mode!=='tag'||!protectionShown;
+    if(!tagTimer.hidden){
       const value=String(Math.ceil(remaining/1000));
       if(timerValue.textContent!==value)timerValue.textContent=value;
     }
@@ -116,7 +129,7 @@ main{display:grid;align-items:center;min-width:0;width:min(var(--max),calc(100% 
       say.style.left=(box.width*.5+clamp(ax,83,document.documentElement.clientWidth-83)-ax)+'px';
       say.classList.toggle('below',ay<137);
     }
-    const label=turn==='chase'?'Li is it: run!':remaining?'Li gets a head start':'Your turn: catch Li!';
+    const label=turn==='chase'?'Li is it: run!':!tagTimer.hidden?'Li gets a head start':'Your turn: catch Li!';
     if(mode==='tag'&&tagStatus.textContent!==label)tagStatus.textContent=label;
   }
   function track(t) {
@@ -133,15 +146,15 @@ main{display:grid;align-items:center;min-width:0;width:min(var(--max),calc(100% 
       const tapped=press!==lastPress;lastPress=press;
       const fresh=close&&(!wasClose||tapped);wasClose=Boolean(close);
       if(turn==='chase'&&close&&t>=grace){
-        tagTurn('seek',t);protectUntil=t+3000;
+        tagTurn('seek',t);protectUntil=t+3000;protectionShown=false;
       }else if(turn==='seek'&&fresh&&t<protectUntil){
-        protectUntil=t+3000;speakUntil=t+1600;
+        protectUntil=t+3000;protectionShown=true;speakUntil=t+1600;
       }else if(turn==='seek'&&fresh&&t>=grace){
         tagTurn('chase',t);protectUntil=0;speakUntil=0;
       }
       const far=smallArena.matches?(hiddenPose?96:137):(hiddenPose?152:228);
-      hiddenPose=turn==='seek'&&Boolean(pointer)&&!close&&dist>far&&t>=speakUntil;
-      flip.classList.toggle('is-hiding',hiddenPose);
+      const hiding=turn==='seek'&&Boolean(pointer)&&!close&&dist>far&&t>=speakUntil;
+      if(hiding!==hiddenPose){flip.classList.toggle('is-hiding',hiding);flip.classList.toggle('is-rising',!hiding);hiddenPose=hiding;}
       tagFeedback(t,box,ax,ay);
     }
     if(mode==='follow'&&pointer){
@@ -185,8 +198,8 @@ main{display:grid;align-items:center;min-width:0;width:min(var(--max),calc(100% 
   function stopTracking(){
     mode='';pointer=null;lastT=null;turn='';if(frame)cancelAnimationFrame(frame);frame=0;
     stage.dataset.tracking='false';stage.dataset.game='';stopFollow.hidden=true;tagStatus.hidden=true;
-    x=0;y=0;speed=0;stride=0;protectUntil=0;speakUntil=0;wasClose=false;press=0;lastPress=0;hiddenPose=false;
-    tagTimer.hidden=true;say.hidden=true;flip.classList.remove('is-hiding');flip.classList.remove('is-running');scene.append(mover);mover.style.removeProperty('left');mover.style.removeProperty('top');mover.style.removeProperty('width');mover.style.removeProperty('height');mover.style.transform='translate3d(0,0,0)';
+    x=0;y=0;speed=0;stride=0;protectionShown=false;protectUntil=0;speakUntil=0;wasClose=false;press=0;lastPress=0;hiddenPose=false;
+    tagTimer.hidden=true;say.hidden=true;flip.classList.remove('is-hiding','is-rising');flip.classList.remove('is-running');scene.append(mover);mover.style.removeProperty('left');mover.style.removeProperty('top');mover.style.removeProperty('width');mover.style.removeProperty('height');mover.style.transform='translate3d(0,0,0)';
   }
   function finishFlip(){
     clearTimeout(flipTimer);flipTimer=0;flipping=false;flip.classList.remove('is-flipping');wakeTrack();
@@ -212,16 +225,16 @@ main{display:grid;align-items:center;min-width:0;width:min(var(--max),calc(100% 
       if(mode!=='tag'){startMotion('tag','chase');return;}
       if(turn==='chase'){status.textContent='Li is already it!';return;}
       if(now<protectUntil){
-        protectUntil=now+3000;speakUntil=now+1600;
+        protectUntil=now+3000;protectionShown=true;speakUntil=now+1600;
       }else{
-        tagTurn('chase',now);protectUntil=0;speakUntil=0;hiddenPose=false;flip.classList.remove('is-hiding');
+        tagTurn('chase',now);protectUntil=0;speakUntil=0;hiddenPose=false;flip.classList.remove('is-hiding','is-rising');
       }
       const box=scene.getBoundingClientRect();tagFeedback(now,box,box.left+box.width*.5+x,box.top+box.height*.5+y);wakeTrack();
       return;
     }
     if(flipping)return;
     flipping=true;if(frame)cancelAnimationFrame(frame);frame=0;lastT=null;
-    flip.classList.remove('is-running');flip.classList.remove('is-hiding');flip.classList.add('is-flipping');flipTimer=setTimeout(finishFlip,1150);
+    flip.classList.remove('is-running');flip.classList.remove('is-hiding','is-rising');flip.classList.add('is-flipping');flipTimer=setTimeout(finishFlip,1150);
   }
   let history=[],pending=false;
   const secure=location.protocol==='https:' || location.hostname==='127.0.0.1' || location.hostname==='localhost';
