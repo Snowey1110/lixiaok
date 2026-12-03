@@ -20,6 +20,18 @@
 .field-next h2{margin:7px 0;letter-spacing:-.045em;line-height:1.05;font-size:clamp(24px,4vw,42px)}.field-next p:last-child{max-width:51ch;color:var(--field-muted);margin:10px 0 0}.field-next .kicker{color:#ffbc85}.field-next .jump{flex:none;margin:0}
 @media(max-width:800px){.field-hero-grid{grid-template-columns:1fr}.diagram{max-width:555px}.field-hero h1{max-width:18ch}.field-project{grid-template-columns:minmax(110px,.65fr) minmax(0,2fr);gap:10px 14px}.field-project .pill{grid-column:2;justify-self:start}}
 @media(max-width:560px){.field-hero h1{font-size:clamp(42px,12vw,59px)}.field-index{gap:9px}.field-index strong{font-size:.88rem}.field-index span{font-size:.75rem}.field-project{display:block;padding:18px 0}.project-meta{display:flex;flex-wrap:wrap;gap:5px 9px;align-items:baseline;margin-bottom:7px}.project-meta p:last-child{margin:0}.project-meta br{display:none}.project-meta br::after{content:' · '}.field-project .pill{display:inline-block;margin-top:8px}.field-next{display:block}.field-next .jump{margin-top:15px}}
+
+.project-timeline{--axis:clamp(144px,20vw,222px);--axis-inset:31px;border:0;position:relative;isolation:isolate}
+.project-timeline::before{content:"";position:absolute;left:var(--axis);width:2px;top:33px;bottom:32px;background:#c3a592;z-index:-1}
+.field-project{grid-template-columns:calc(var(--axis) - var(--axis-inset)) minmax(0,2fr) minmax(110px,.6fr);gap:calc(var(--axis-inset) + 23px);position:relative;border-bottom:0;padding:24px 0 27px}
+.field-project::before{content:"";display:block;position:absolute;left:calc(var(--axis) - 6px);top:35px;width:14px;height:14px;border-radius:50%;background:#ad512d;border:3px solid #fffaf4;box-shadow:0 0 0 1px #a85f3d}
+.field-project::after{content:"";position:absolute;left:calc(var(--axis) + 23px);right:0;bottom:0;height:1px;background:#dedad1}
+.field-project:last-child::after{display:none}
+.field-project .project-meta{display:flex;flex-direction:column;gap:4px}
+.field-project .project-meta p:last-child{font-weight:650;color:#3f4d54;margin-top:0;font-size:.93rem}
+.field-project .pill{margin-top:3px}
+@media(max-width:800px){.project-timeline{--axis:134px;--axis-inset:16px}.field-project{grid-template-columns:calc(var(--axis) - var(--axis-inset)) minmax(0,1fr);gap:8px calc(var(--axis-inset) + 20px)}}
+@media(max-width:560px){.project-timeline{--axis:8px}.project-timeline::before{top:31px;bottom:56px}.field-project{padding:16px 0 23px 31px}.field-project::before{top:24px}.field-project::after{left:31px}.field-project .project-meta{gap:2px;margin-bottom:8px}.field-project .project-meta p:last-child{margin:0}.field-project .project-meta br{display:none}}
 </style></head>
 <body><header class="head"><div class="wrap"><a class="brand" href="../">Lixiao Kuang</a><nav class="nav" aria-label="Main navigation"><a href="../">Home</a><a href="../ai/">Applied AI</a><a aria-current="page" href="../engineer/">Project Engineering</a><a href="../games/">Games</a></nav></div></header><main>
 <section class="field-hero"><div class="wrap field-hero-grid">
