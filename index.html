@@ -27,6 +27,8 @@ main{display:grid;align-items:center;min-width:0;width:min(var(--max),calc(100% 
 
 .tag-timer{position:fixed;top:max(64px,calc(env(safe-area-inset-top) + 49px));left:50%;transform:translateX(-50%);z-index:7;pointer-events:none;display:grid;justify-items:center;gap:1px;min-width:132px;background:#171717;border:1px solid #454545;color:#eee;border-radius:14px;padding:5px 13px 6px;box-shadow:0 5px 25px #000b;font-size:.72rem;white-space:nowrap}.tag-timer strong{font-size:1.6rem;line-height:1.15;font-variant-numeric:tabular-nums}
 .avatar-bubble{position:absolute;bottom:93%;left:50%;transform:translateX(-50%);pointer-events:none;z-index:3;width:max-content;max-width:min(155px,48vw);border-radius:11px;padding:6px 8px;border:1px solid #484848;background:#181818;color:#f6f6f6;font-size:.71rem;white-space:normal;line-height:1.3;text-align:center;box-shadow:0 4px 13px #0008}.avatar-bubble.below{bottom:auto;top:94%}.avatar-flip.is-hiding .sprite{clip-path:none}.avatar-flip.is-hiding .run-sprite,.avatar-flip.is-hiding .pose:not(.crouch){display:none}.avatar-flip.is-hiding .crouch{display:block;animation:crouch-in 205ms cubic-bezier(.23,.72,.4,1) both}.avatar-flip.is-rising .pose.idle{animation:crouch-out 145ms ease-out both}.crouch{transform-origin:32px 57px}@keyframes crouch-in{from{transform:translateY(-5px)}72%{transform:translateY(1px)}to{transform:translateY(0)}}@keyframes crouch-out{from{transform:translateY(4px)}to{transform:translateY(0)}}
+.tucked-profile{transform-box:view-box;transform-origin:32px 32px;transform:scaleX(var(--crouch-face,1))}.stage[data-pending=true] .greeting{display:none}
+@media(min-width:601px) and (pointer:fine){.stage[data-started=true][data-tracking=true] .scene{width:clamp(132px,27vw,192px)}}
 </style>
 <link rel="stylesheet" href="page-transition.css">
 </head>
@@ -40,24 +42,34 @@ main{display:grid;align-items:center;min-width:0;width:min(var(--max),calc(100% 
 <defs><image id="li-frame" href="data:image/png;base64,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" width="64" height="64" style="image-rendering:pixelated"/><clipPath id="li-crouch-head"><rect x="17" y="4" width="29" height="24"/></clipPath><clipPath id="li-raised-clip"><path d="M0 0H64V31H41V34H39V39H38V45H64V64H0Z"/></clipPath></defs>
 <g class="pose idle"><use href="#li-frame"/><path fill="#e8b492" d="M29 23h1v1h4v-1h1v2h-1v1h-5z"/><path fill="#f0c09e" d="M30 24h4v1h-4z"/><path fill="#a66a5b" d="M31 23h2v1h-2z"/></g>
 <g class="pose waving"><use href="#li-frame" clip-path="url(#li-raised-clip)"/><path fill="#e8b492" d="M29 23h1v1h4v-1h1v2h-1v1h-5z"/><path fill="#f0c09e" d="M30 24h4v1h-4z"/><path fill="#a66a5b" d="M31 23h2v1h-2z"/><path fill="#20252a" d="M37 29h4v2h2v2h2v-3h4v5h-1v2h-5v-1h-3v-2h-3z"/><path fill="#777e70" d="M38 30h3v2h2v2h3v-3h2v4h-1v1h-3v-1h-3v-2h-3z"/><path fill="#a1a89a" d="M39 31h1v2h2v1h2v1h-2v-1h-2v-1h-1z"/><g class="wave-hand"><path fill="#191e24" d="M44 31v-2h-1v-2h1v-1h1v-2h4v1h1v4h-1v2h-1v2h-3v-2z"/><path fill="#e2ab88" d="M45 31v-2h-1v-2h2v-2h3v4h-1v2h-1v1h-2z"/><path fill="#f3c6a1" d="M46 26h2v3h-2z"/></g></g>
-<g class="pose thinking"><use href="#li-frame" clip-path="url(#li-raised-clip)"/><path fill="#e8b492" d="M29 23h1v1h4v-1h1v2h-1v1h-5z"/><path fill="#f0c09e" d="M30 24h4v1h-4z"/><path fill="#a66a5b" d="M31 23h2v1h-2z"/><path fill="#22292c" d="M38 29h3v-1h2v-5h4v7h-1v3h-3v2h-5z"/><path fill="#7e887a" d="M39 30h3v-1h2v-4h2v5h-1v2h-3v2h-3z"/><path fill="#a1a89a" d="M40 31h3v-1h1v1h-1v1h-3z"/><path fill="#26262d" d="M42 25v-2h-1v-2h-2v-2h1v-1h3v1h2v2h1v4h-1v1h-2v-1z"/><path fill="#e6b392" d="M42 24v-2h-1v-2h-1v-1h2v1h2v2h1v2h-1v1h-1v-1z"/></g><g class="pose crouch">
-  <path fill="#171c24" d="M16 50h3v-6h2v-6h4v-4h5v-3h8v3h4v5h-2v5h-3v4h4v3h4v4h-1v2H21v-2h-5z"/>
-  <path fill="#4b5a51" d="M21 44h2v-5h3v-4h5v-2h5v4h3v4h-3v3h-2v4h-4v3h-7v-2h-4v-3h2z"/>
-  <path fill="#728174" d="M23 39h3v-3h5v1h-2v4h-3v4h-4v-2h1z"/>
-  <path fill="#2a3039" d="M29 44h4v2h4v3h3v3h-2v2h-5v-2h-3v-3h-5v-3h4z M20 48h4v2h5v3h-2v1h-7v-2h-2v-3h2z"/>
-  <path fill="#505360" d="M26 46h5v1h3v2h-4v-1h-4z M20 50h4v1h3v1h-6v-1h-1z"/>
-  <path fill="#aaa894" d="M21 53h5v1h3v2h-9v-2h1z M34 53h7v1h3v2H33v-2h1z"/>
-  <path fill="#e3d9bf" d="M20 55h9v2h-9z M33 55h11v2H33z"/>
-  <path fill="#20262c" d="M35 31h4v-6h5v2h2v8h-2v6h-4v-3h-3v-4h-2z"/>
-  <path fill="#7b8170" d="M38 31h2v-5h3v2h2v6h-2v6h-3v-5h-2z"/>
-  <path fill="#d29c78" d="M39 25h1v-2h4v2h1v4h-3v-1h-3z"/>
-  <g transform="translate(4 13) rotate(17 32 23)"><use href="#li-frame" clip-path="url(#li-crouch-head)"/><path fill="#e8b492" d="M29 23h1v1h4v-1h1v2h-1v1h-5z"/><path fill="#f0c09e" d="M30 24h4v1h-4z"/><path fill="#a66a5b" d="M31 23h2v1h-2z"/></g>
-  <path fill="#232931" d="M42 28h2v-2h3v2h1v3h-1v3h-4v-2h-1z"/><path fill="#d9a580" d="M43 28h2v-1h2v3h-1v2h-3z"/><path fill="#efbc96" d="M44 28h2v2h-2z"/>
-  <path fill="#1d252a" d="M24 37h2v-7h2v-5h5v2h1v5h-1v6h-3v4h-4v-2h-2z"/>
-  <path fill="#87917c" d="M25 38h2v-7h2v3h3v4h-3v3h-2v-1h-2z"/>
-  <path fill="#e6b38d" d="M28 28h1v-3h4v2h1v3h-1v3h-4v-2h-1z"/>
-  <path fill="#f3c8a7" d="M30 26h2v1h1v3h-1v1h-2z"/>
-</g></svg><div class="run-sprite" aria-hidden="true"></div></div><div class="avatar-bubble" hidden>Hey, You need to give me some time!</div></div></div><div class="touch-plane" aria-hidden="true"></div></div>
+<g class="pose thinking"><use href="#li-frame" clip-path="url(#li-raised-clip)"/><path fill="#e8b492" d="M29 23h1v1h4v-1h1v2h-1v1h-5z"/><path fill="#f0c09e" d="M30 24h4v1h-4z"/><path fill="#a66a5b" d="M31 23h2v1h-2z"/><path fill="#22292c" d="M38 29h3v-1h2v-5h4v7h-1v3h-3v2h-5z"/><path fill="#7e887a" d="M39 30h3v-1h2v-4h2v5h-1v2h-3v2h-3z"/><path fill="#a1a89a" d="M40 31h3v-1h1v1h-1v1h-3z"/><path fill="#26262d" d="M42 25v-2h-1v-2h-2v-2h1v-1h3v1h2v2h1v4h-1v1h-2v-1z"/><path fill="#e6b392" d="M42 24v-2h-1v-2h-1v-1h2v1h2v2h1v2h-1v1h-1v-1z"/></g><g class="pose crouch"><g class="tucked-profile">
+<path fill="#141a20" d="M13 45h2V36h3v-4h6v-4h3v-7h4v-3h10v2h4v3h3v6h2v5h2v4h-3v5h-4v4h-2v4h5v2h2v4H35v-2h-4v2H17v-2h-3v-4h3v-4h-2v-2h-2z"/>
+<path fill="#38453f" d="M16 44v-8h4v-3h5v1h3v6h-4v7h-6v-3z"/>
+<path fill="#53645a" d="M18 36h4v-2h4v3h-2v5h-3v3h-3z"/>
+<path fill="#788771" d="M19 37h4v1h-2v4h-2z"/>
+<path fill="#536158" d="M22 42h2v-5h3v-4h6v2h5v3h4v5h-4v4H24v-2h-3z"/>
+<path fill="#73826f" d="M24 40h3v-4h3v-1h5v2h-3v3h-2v4h-6z"/>
+<path fill="#2d3440" d="M18 50h4v-4h5v-1h7v-1h5v3h3v4h-3v3h-7v-2h-5v2h-8v-2h-2z"/>
+<path fill="#495162" d="M25 47h9v-1h4v2h2v2h-3v2h-4v-2h-5v-1h-4z M20 51h5v1h-4v1h-2v-1h1z"/>
+<path fill="#737362" d="M20 53h6v1h4v2H19v-2h1z M35 53h5v-1h5v1h3v3H34v-2h1z"/>
+<path fill="#ddd0b0" d="M19 55h11v2H18v-1h1z M35 55h13v2H34v-1h1z"/>
+<path fill="#27312d" d="M38 40h3v-5h2v-7h4v2h2v8h-2v5h-4v1h-5z"/>
+<path fill="#78856f" d="M41 39h2v-4h2v-6h3v7h-1v5h-4v2h-3v-2h1z"/>
+<path fill="#cf9a79" d="M44 26h1v-2h3v1h1v4h-1v2h-4z"/>
+<path fill="#1a212b" d="M27 29h2v-5h2v-3h4v-1h6v2h4v2h2v4h1v4h-4v4H33v-2h-4v-2h-2z"/>
+<path fill="#2d3441" d="M29 26h2v-3h4v-2h5v1h4v2h2v5h-4v-3h-4v-1h-5v3h-4z"/>
+<path fill="#414958" d="M33 23h4v-1h4v2h2v1h-5v-1h-3v2h-3v-2h1z"/>
+<path fill="#c99172" d="M40 30h3v-2h3v3h2v4h2v2h-2v3h-6v-1h-3v-4h-2v-3h3z"/>
+<path fill="#f2ba91" d="M42 31h3v2h2v3h2v1h-3v2h-4v-1h-2v-4h2z"/>
+<path fill="#2c2b34" d="M44 34h1v2h-1z"/>
+<path fill="#a76a59" d="M46 37h2v1h-2z"/>
+<path fill="#20272e" d="M23 34h2v-4h4v-5h6v3h1v4h-2v3h-3v4h-4v2h-4v-3h-1z"/>
+<path fill="#8b927a" d="M24 35h2v-4h4v-2h4v3h-2v3h-3v4h-5z"/>
+<path fill="#a1a58b" d="M25 35h2v-2h3v2h-2v2h-3z"/>
+<path fill="#b77d63" d="M29 25h1v-3h5v1h2v2h1v3h-3v3h-4v-1h-2z"/>
+<path fill="#efba94" d="M30 25h1v-2h4v1h2v3h-2v2h-4v-1h-1z"/>
+<path fill="#ffcfab" d="M32 24h3v1h1v1h-3v1h-2v-2h1z"/>
+</g></g></svg><div class="run-sprite" aria-hidden="true"></div></div><div class="avatar-bubble" hidden>Hey, You need to give me some time!</div></div></div><div class="touch-plane" aria-hidden="true"></div></div>
 <p id="tag-status" class="tag-status" role="status" hidden></p><p class="greeting">Hi, ask me anything!</p><p class="think-label" aria-hidden="true">Thinking…</p>
 </div>
 <div class="transcript" id="transcript" role="log" aria-live="polite" aria-label="Conversation" tabindex="0"></div>
@@ -170,6 +182,15 @@ main{display:grid;align-items:center;min-width:0;width:min(var(--max),calc(100% 
     stage.dataset.hideState=hiding?'crouched':route?.kind==='corner'?'seeking-corner':'';
     return {tx,ty,hiding,vmax:hiding?0:route?.kind==='corner'?(smallArena.matches?160:214):(smallArena.matches?112:152)};
   }
+  let crouchFace=1;
+  function faceAway(center){
+    if(!pointer)return;
+    const dx=pointer.x-center;
+    if(Math.abs(dx)<14)return;
+    const next=dx>0?-1:1;
+    if(next===crouchFace)return;
+    crouchFace=next;flip.style.setProperty('--crouch-face',String(next));
+  }
   function setHiding(hiding){
     if(hiding!==hiddenPose){flip.classList.toggle('is-hiding',hiding);flip.classList.toggle('is-rising',!hiding);hiddenPose=hiding;}
   }
@@ -204,6 +225,7 @@ main{display:grid;align-items:center;min-width:0;width:min(var(--max),calc(100% 
     }else if(mode==='tag'){
       const wish=chooseRoute(t,b,ax,ay,dist);
       setHiding(wish.hiding);
+      if(wish.hiding)faceAway(ax);
       if(!wish.hiding){tx=wish.tx;ty=wish.ty;vmax=wish.vmax;}
     }
     let dx=tx-ax,dy=ty-ay,left=Math.hypot(dx,dy);
@@ -231,7 +253,7 @@ main{display:grid;align-items:center;min-width:0;width:min(var(--max),calc(100% 
   function stopTracking(){
     mode='';pointer=null;lastT=null;turn='';if(frame)cancelAnimationFrame(frame);frame=0;
     stage.dataset.tracking='false';stage.dataset.game='';stopFollow.hidden=true;tagStatus.hidden=true;
-    x=0;y=0;speed=0;stride=0;protectionShown=false;protectUntil=0;speakUntil=0;route=null;hideRetryAt=0;stage.dataset.hideState='';wasClose=false;press=0;lastPress=0;hiddenPose=false;
+    x=0;y=0;speed=0;stride=0;protectionShown=false;protectUntil=0;speakUntil=0;route=null;hideRetryAt=0;stage.dataset.hideState='';crouchFace=1;flip.style.removeProperty('--crouch-face');wasClose=false;press=0;lastPress=0;hiddenPose=false;
     tagTimer.hidden=true;say.hidden=true;flip.classList.remove('is-hiding','is-rising');flip.classList.remove('is-running');scene.append(mover);mover.style.removeProperty('left');mover.style.removeProperty('top');mover.style.removeProperty('width');mover.style.removeProperty('height');mover.style.transform='translate3d(0,0,0)';
   }
   function finishFlip(){
@@ -292,7 +314,7 @@ main{display:grid;align-items:center;min-width:0;width:min(var(--max),calc(100% 
     transcript.append(msg);transcript.scrollTop=transcript.scrollHeight;reset.hidden=false;
   }
   function busy(state) {
-    pending=state;send.disabled=state;reset.disabled=state;transcript.setAttribute('aria-busy',String(state));
+    pending=state;stage.dataset.pending=String(state);send.disabled=state;reset.disabled=state;transcript.setAttribute('aria-busy',String(state));
     setPose(state?'think':'idle');
     status.classList.toggle('sr-only',state);
     status.textContent=state?'Thinking…':'';
@@ -300,7 +322,7 @@ main{display:grid;align-items:center;min-width:0;width:min(var(--max),calc(100% 
   async function run(message) {
     message=message.trim();if(!secure||pending||!message||message.length>600)return;
     const context=history.slice(-4);
-    append('user',message);question.value='';stage.dataset.started='true';busy(true);
+    append('user',message);question.value='';busy(true);
     let action=null;
     const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),65000);
     try{
@@ -317,7 +339,7 @@ main{display:grid;align-items:center;min-width:0;width:min(var(--max),calc(100% 
     }catch(error){
       append('assistant',error.message==='busy'?'The AI is handling another request. Try again in a moment.':'The AI is unavailable right now. Please try again in a moment.');
       if(!question.value)question.value=message;
-    }finally{clearTimeout(timer);busy(false);if(action!==null)avatarAction(action);}
+    }finally{clearTimeout(timer);busy(false);if(action!==null)avatarAction(action);stage.dataset.started='true';}
   }
   composer.addEventListener('submit',e=>{e.preventDefault();run(question.value);});
   question.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();composer.requestSubmit();}});
