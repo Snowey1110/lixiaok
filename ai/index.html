@@ -805,7 +805,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 #standalone-demo [data-project-toggle] {cursor:default;color:inherit;opacity:1}
 #standalone-demo .project-toggle-icon {display:none}
 @media (min-width:1121px) {
-  #projects .project-card[data-project-stacked] {width:calc((100% - 22px)/2);justify-self:center;grid-column:1/-1}
+  #projects .project-card[data-project-single] {width:calc((100% - 22px)/2);justify-self:center;grid-column:1/-1}
 }
 @media (max-width:1120px) {
   #projects .project-card[data-project-expanded] .demo-stage {width:auto;zoom:1}
@@ -3495,6 +3495,7 @@ for (const project of projects) {
 }
 
 const galleryMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+const twoColumnGallery = window.matchMedia('(min-width: 1121px)');
 const movingCards = new Map();
 const filters = $$('[data-filter]');
 
@@ -3516,16 +3517,32 @@ function adjustGallery(expanded, {animate=true,scroll=true,keepVisible=null}={})
     filter='All';
     filters.forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.filter===filter)));
   }
-  const visible=[];
-  for (const card of gallery.children) {
-    card.hidden=filter!=='All' && card.dataset.category!==filter;
-    if (!card.hidden) visible.push(card);
-  }
+  // Anchor the active project between complete rows and let the remaining
+  // cards fill those rows in their original order. Don't re-create the demos.
+  const baseline=[...projectCards.values()];
+  const visible=baseline.filter(card=>filter==='All' || card.dataset.category===filter);
   const index=visible.indexOf(expanded);
-  const neighbor=index<0 ? null : visible[index%2===0 ? index+1 : index-1];
-  for (const card of gallery.children) {
+  const order=visible.slice();
+  let single=null;
+  if (index>=0 && twoColumnGallery.matches) {
+    order.splice(index,1);
+    const insertion=Math.min(order.length,index+index%2);
+    if (order.length%2) single=order[order.length-1];
+    order.splice(insertion,0,expanded);
+  }
+  const visibleSet=new Set(visible);
+  order.push(...baseline.filter(card=>!visibleSet.has(card)));
+  const focused=document.activeElement;
+  for (const [i,card] of order.entries()) {
+    const at=gallery.children[i] || null;
+    if (card===at) continue;
+    if (typeof gallery.moveBefore==='function' && card.parentElement===gallery) gallery.moveBefore(card,at);
+    else gallery.insertBefore(card,at);
+  }
+  for (const card of order) {
+    card.hidden=!visibleSet.has(card);
     card.toggleAttribute('data-project-expanded',card===expanded);
-    card.toggleAttribute('data-project-stacked',card===neighbor);
+    card.toggleAttribute('data-project-single',card===single);
     const toggle=$('[data-project-toggle]',card);
     toggle.disabled=false;
     toggle.setAttribute('aria-expanded',String(card===expanded));
@@ -3533,6 +3550,7 @@ function adjustGallery(expanded, {animate=true,scroll=true,keepVisible=null}={})
     toggle.setAttribute('aria-label',(card===expanded ? 'Collapse ' : 'Expand ')+title);
     if (!card.hidden) fitGalleryDemo($('.lab',card));
   }
+  if (focused?.isConnected && gallery.contains(focused) && !focused.closest('[hidden]') && document.activeElement!==focused) focused.focus({preventScroll:true});
   $('#filter-update').textContent=visible.length+' project'+(visible.length===1 ? '' : 's')+' shown.';
 
   const finalScroll=window.scrollY;
@@ -3585,7 +3603,7 @@ function showProjectRoute(options={}) {
     const card=projectCards.get(project.id);
     card.hidden=false;
     card.removeAttribute('data-project-expanded');
-    card.removeAttribute('data-project-stacked');
+    card.removeAttribute('data-project-single');
     const button=$('[data-project-toggle]',card);
     button.disabled=true;
     button.removeAttribute('aria-label');
@@ -3627,6 +3645,7 @@ for (const link of $$('a[href^="#demo-"]:not([target]):not([data-spotlight-link]
 }
 
 window.addEventListener('hashchange',()=>showProjectRoute());
+twoColumnGallery.addEventListener('change',()=>{if (!gallery.closest('[hidden]')) adjustGallery($('[data-project-expanded]',gallery),{animate:false,scroll:false});});
 showProjectRoute({animate:false});
 </script>
 <script>if(location.protocol==='file:'){for(const a of document.querySelectorAll('a[href]')){const h=a.getAttribute('href');if(/^(?!https?:|\/\/)[\w./-]*\/$/.test(h)){a.setAttribute('href',h+'index.html')}}}</script></body>
