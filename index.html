@@ -18,6 +18,9 @@ main{display:grid;align-items:center;min-width:0;width:min(var(--max),calc(100% 
 @keyframes wave-hand{0%,100%{transform:rotate(0deg)}21%,63%{transform:rotate(-12deg)}42%,84%{transform:rotate(9deg)}}@keyframes ponder{0%,100%{transform:rotate(0deg)}50%{transform:rotate(-2deg)}}
 @media(max-width:540px){.site-nav{min-height:55px;width:calc(100% - 32px)}.assistant{padding-bottom:8px}.message{padding:8px 12px}.transcript{max-height:39svh}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.avatar-motion,.avatar-flip{position:absolute;inset:0;pointer-events:none}.avatar-motion{transform:translate3d(0,0,0)}.avatar-motion.is-returning{transition:transform .32s cubic-bezier(.2,.75,.2,1)}.avatar-flip{transform-origin:50% 54%;transform-style:preserve-3d}.stage[data-tracking=true]{z-index:2}.stage[data-tracking=true] .scene::after{opacity:0}.avatar-flip.is-flipping{animation:li-backflip .96s both}.chat-tools{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:8px 14px;margin-left:auto}.stop-follow{border:1px solid #424242;border-radius:999px;background:#1a1a1a;color:#eee;padding:3px 9px;font-size:.78rem;white-space:nowrap}.stop-follow:hover{border-color:#8a8a8a}
+@keyframes li-backflip{0%{transform:perspective(380px) translateY(0) rotateX(0deg)}11%{transform:perspective(380px) translateY(5px) scaleY(.83) rotateX(0deg);animation-timing-function:cubic-bezier(.17,.74,.4,1)}40%{transform:perspective(380px) translateY(-65px) rotateX(-143deg) scale(.91);animation-timing-function:linear}61%{transform:perspective(380px) translateY(-66px) rotateX(-247deg) scale(.91);animation-timing-function:cubic-bezier(.55,0,.84,.46)}84%{transform:perspective(380px) translateY(2px) rotateX(-360deg) scaleY(.85)}100%{transform:perspective(380px) translateY(0) rotateX(-360deg)}}
 </style>
 <link rel="stylesheet" href="page-transition.css">
 </head>
@@ -27,18 +30,18 @@ main{display:grid;align-items:center;min-width:0;width:min(var(--max),calc(100% 
 <section class="assistant" aria-labelledby="assistant-title">
 <div class="stage" id="stage" data-pose="wave" data-started="false">
 <h1 class="sr-only" id="assistant-title">Lixiao - AI</h1><span class="avatar-name" aria-hidden="true">Lixiao - AI</span>
-<div class="scene"><svg class="sprite" viewBox="0 0 64 64" aria-hidden="true" shape-rendering="crispEdges">
+<div class="scene"><div class="avatar-motion"><div class="avatar-flip"><svg class="sprite" viewBox="0 0 64 64" aria-hidden="true" shape-rendering="crispEdges">
 <defs><image id="li-frame" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAQAAAAEACAMAAABrrFhUAAAAM1BMVEVMaXGTloqAdWfzxqERGyN3fnBJRlIZHiQtMDs7PEhXYlziq4itnYrRjXDo28WztKGvaCqgaUhBAAAAAXRSTlMAQObYZgAAAAlwSFlzAAAD6AAAA+gBtXtSawAABUpJREFUeJztnd2Sm0oMhMcg0ODYJ37/p011PF1RdPCeSqrOxaD+blgD3ir1doth+NnWhBBCCCGEEEIIIYQQQggh/kd8YGaGZauGS4A3coAVjQAZRpATrKoTXA4o5AAbRdoHhhY/ReC6diVMApgc4NUiYKkIFtoTUZgoBJi6OZoEMDmgVY+AJ1j0kYhCZBGmxSSAyQFeOQLgU+G5EeameBkRXAK8kQMqRsDSwCc2u7iOxWZxoghTimESwOQArxgBC4OZsybH7XkA9Gm/qYoHEsDkACsfAZB7QBzg5Aa47/ueewE/T9kDgARwOcBLRgDkYrMAHAOgQBS/ruu6LMsSv0MB2oy4BPiFHDAoEwH7MBKMArB4LJ/P5/PbgCLE/dtsmAQwOcArR8A/HAHY8FBkLB5kkbJgbSZcAvxCDhiUigCJp8Qc/LxerxcEYPEYAKH5PR6PB5ugBdrMmAQwOcArR6CnxoaC7/f7HT+j2DWA/W632w3r46RIm5kuAd7IAVUjsCzLgqJ5OIwnO7F4Fo1t+eepRVgkwCIHPKtHYF3XFSJgAMRiOQDiiRB/5qRI3FcCdDmgt1lZqkdgH5MfJDY+FpgHRPiMwRK/02ZmlwC7HLBUjgDgxAaaWSzyMcAJEJbchmaIgdL0kyFEAgzkgF40AoSToiyWAnAylDdIcAapXQ2XAC4HHFUj4OHiCJYsOg6E4g1SEsDlAG9XwhUB/+35ICzzw5N5/aVi4BLA5YCjagR8kIt+BTB1louXAC4HeLsCXjkCPti2bYs3R5J4sZQPUGE99sfn6SdFXAK8kQO24hG4DeKEx9lgCJ+xD+YL0BghAPZts+IS4I0cUDECNh6O4I2RbG4gP03CfSES94cYFKHNiEkAkwP2yhHoqWAWi8+xEVIAFB73pSDTitAlQJcDtqoRcHfngIaDH57soCC+MCVOfkAAToxwfwgAUSSAyQHWZsKrR8BGU8sCYMmiONjhttws2QQlwCYHbIqATdgDlmVZ4skNs42+EHsAGyMnTuPJUOwXbSZMApgcsFSNgIW/PgXggCce2+M4gBMnvFiK38EJ0ulEMAlgcsBSPQLbtm0UgJMaKIDrzwTAOp4o5d8hATY5YFMEfNIesI1JUDbAmOmz5sj90RQv0QM2CbDJAb1SBHwc7/lAFOcE400S8QJpvDDK76F4PmAlAW5ywE0R2CbrAXsgXw+IPSCeC/DEKZ5Axd8jAVwO8DYDXj0CIN4IGW+QQmH5Rog4EOLLU7CMN1ZPVTyQAC4HeOkI9PEwBF+UwJObPCd4di7AhyUAfwe+22aiS4AuB3yrHIHjOI74gjTe+MwC4wXT2CT5AjV8ji9fm+6laocEOOSAtXIE+rgRggXweh/JD02xGcbt8Z8v4PttJroE6HLAo3IEACc84glRJj88FddzQgTLNiMuAVwOOCpH4FMcSCz0bNt0N0h/hQRwOcAVgRO+6gHTTYT+aQQkwCEHHIqAqwe4mmDXUaCXOAz2k7/02frLFQ8kgMsBXjoCn4bDnwS41FwAkQAuB3jZCPjgrNllES7ZBF0CvJEDKkfgSHwS4JKN0CWAywGHIvBvzvJfpgcACeBygJeIAOAxPx77/Qva1XAJ8DtyQC8YgWW8aDU/MIHGhwcm+O6AyzVAIAFcDvCyEfDwcGR+vxiIL0yBSBwmt6vgEsDlgL1yBHrv/XsCDQ9Foti8DUJcqhF2CdDlgO/VI/DPCTw85vUQQQKYHGDtKvTqEfAx2OE/UuGSM0Nn29qVcAngcsC9cgT+i0s1vL9BApgcYH9lHSGEEEIIIYQQQoj25/wAa/KDQEQl9y8AAAAASUVORK5CYII=" width="64" height="64" style="image-rendering:pixelated"/><clipPath id="li-raised-clip"><path d="M0 0H64V31H41V34H39V39H38V45H64V64H0Z"/></clipPath></defs>
 <g class="pose idle"><use href="#li-frame"/><path fill="#e8b492" d="M29 23h1v1h4v-1h1v2h-1v1h-5z"/><path fill="#f0c09e" d="M30 24h4v1h-4z"/><path fill="#a66a5b" d="M31 23h2v1h-2z"/></g>
 <g class="pose waving"><use href="#li-frame" clip-path="url(#li-raised-clip)"/><path fill="#e8b492" d="M29 23h1v1h4v-1h1v2h-1v1h-5z"/><path fill="#f0c09e" d="M30 24h4v1h-4z"/><path fill="#a66a5b" d="M31 23h2v1h-2z"/><path fill="#20252a" d="M37 29h4v2h2v2h2v-3h4v5h-1v2h-5v-1h-3v-2h-3z"/><path fill="#777e70" d="M38 30h3v2h2v2h3v-3h2v4h-1v1h-3v-1h-3v-2h-3z"/><path fill="#a1a89a" d="M39 31h1v2h2v1h2v1h-2v-1h-2v-1h-1z"/><g class="wave-hand"><path fill="#191e24" d="M44 31v-2h-1v-2h1v-1h1v-2h4v1h1v4h-1v2h-1v2h-3v-2z"/><path fill="#e2ab88" d="M45 31v-2h-1v-2h2v-2h3v4h-1v2h-1v1h-2z"/><path fill="#f3c6a1" d="M46 26h2v3h-2z"/></g></g>
-<g class="pose thinking"><use href="#li-frame" clip-path="url(#li-raised-clip)"/><path fill="#e8b492" d="M29 23h1v1h4v-1h1v2h-1v1h-5z"/><path fill="#f0c09e" d="M30 24h4v1h-4z"/><path fill="#a66a5b" d="M31 23h2v1h-2z"/><path fill="#22292c" d="M38 29h3v-1h2v-5h4v7h-1v3h-3v2h-5z"/><path fill="#7e887a" d="M39 30h3v-1h2v-4h2v5h-1v2h-3v2h-3z"/><path fill="#a1a89a" d="M40 31h3v-1h1v1h-1v1h-3z"/><path fill="#26262d" d="M42 25v-2h-1v-2h-2v-2h1v-1h3v1h2v2h1v4h-1v1h-2v-1z"/><path fill="#e6b392" d="M42 24v-2h-1v-2h-1v-1h2v1h2v2h1v2h-1v1h-1v-1z"/></g></svg></div>
+<g class="pose thinking"><use href="#li-frame" clip-path="url(#li-raised-clip)"/><path fill="#e8b492" d="M29 23h1v1h4v-1h1v2h-1v1h-5z"/><path fill="#f0c09e" d="M30 24h4v1h-4z"/><path fill="#a66a5b" d="M31 23h2v1h-2z"/><path fill="#22292c" d="M38 29h3v-1h2v-5h4v7h-1v3h-3v2h-5z"/><path fill="#7e887a" d="M39 30h3v-1h2v-4h2v5h-1v2h-3v2h-3z"/><path fill="#a1a89a" d="M40 31h3v-1h1v1h-1v1h-3z"/><path fill="#26262d" d="M42 25v-2h-1v-2h-2v-2h1v-1h3v1h2v2h1v4h-1v1h-2v-1z"/><path fill="#e6b392" d="M42 24v-2h-1v-2h-1v-1h2v1h2v2h1v2h-1v1h-1v-1z"/></g></svg></div></div></div>
 <p class="greeting">Hi, ask me anything!</p><p class="think-label" aria-hidden="true">Thinking…</p>
 </div>
 <div class="transcript" id="transcript" role="log" aria-live="polite" aria-label="Conversation" tabindex="0"></div>
 <form class="composer" id="composer">
 <label for="question" class="sr-only">Ask a question</label>
 <div class="input-row"><textarea id="question" name="question" rows="1" maxlength="600" required placeholder="Ask anything…" aria-describedby="privacy-note"></textarea><button id="send" class="send" type="submit" aria-label="Send message"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
-<div class="composer-bottom"><p class="status" id="status" role="status"></p><button class="reset" id="reset" type="button" hidden>Clear chat</button></div>
+<div class="composer-bottom"><p class="status" id="status" role="status"></p><div class="chat-tools"><button class="stop-follow" id="stop-follow" type="button" hidden>Stop following</button><button class="reset" id="reset" type="button" hidden>Clear chat</button></div></div>
 </form>
 </section>
 </main>
@@ -57,6 +60,58 @@ main{display:grid;align-items:center;min-width:0;width:min(var(--max),calc(100% 
     stage.dataset.pose='idle';
     setTimeout(()=>{if(stage.dataset.pose==='idle'&&stage.dataset.started==='false')stage.dataset.pose='wave';},280);
     setTimeout(()=>{if(stage.dataset.pose==='wave')stage.dataset.pose='idle';},1410);
+  }
+  const scene=stage.querySelector('.scene'), mover=stage.querySelector('.avatar-motion'), flip=stage.querySelector('.avatar-flip');
+  const stopFollow=document.querySelector('#stop-follow'), nav=document.querySelector('.site-head');
+  let following=false, pointer=null, frame=0, lastT=null, x=0, y=0, flipping=false, flipTimer=0;
+  const clamp=(value,min,max)=>Math.min(max,Math.max(min,value));
+  function track(t) {
+    frame=0;
+    if(!following||!pointer||flipping||motion.matches)return;
+    const box=scene.getBoundingClientRect(), wrap=document.documentElement, form=composer.getBoundingClientRect();
+    const vp=window.visualViewport, bottom=Math.min(vp ? vp.offsetTop+vp.height : wrap.clientHeight, form.top-5);
+    const top=Math.max(nav.getBoundingClientRect().bottom+4, vp ? vp.offsetTop : 0);
+    const left=box.width*.25+8, right=wrap.clientWidth-left;
+    const floor=bottom-box.height*.45, ceiling=top+box.height*.44;
+    const tx=right>left ? clamp(pointer.x+19,left,right)-(box.left+box.width*.5) : 0;
+    const ty=floor>ceiling ? clamp(pointer.y+23,ceiling,floor)-(box.top+box.height*.5) : 0;
+    const a=1-Math.exp(-Math.min((t-(lastT??(t-16))),32)/80);lastT=t;
+    x+=(tx-x)*a;y+=(ty-y)*a;
+    if(Math.abs(tx-x)+Math.abs(ty-y)<.7){x=tx;y=ty;lastT=null;}
+    mover.style.transform='translate3d('+x.toFixed(1)+'px,'+y.toFixed(1)+'px,0)';
+    if(lastT!==null)frame=requestAnimationFrame(track);
+  }
+  function wakeTrack(){if(following&&pointer&&!flipping&&!frame&&!motion.matches)frame=requestAnimationFrame(track);}
+  function pointerAt(e){if(!following||motion.matches||e.isPrimary===false||e.target.closest?.('input,button,textarea,a,select,[role="button"]'))return;pointer={x:e.clientX,y:e.clientY};wakeTrack();}
+  document.addEventListener('pointermove',pointerAt,{passive:true});
+  document.addEventListener('pointerdown',pointerAt,{passive:true});
+  window.addEventListener('resize',wakeTrack,{passive:true});
+  window.addEventListener('scroll',wakeTrack,{passive:true});
+  function stopTracking(){
+    const moved=following;
+    following=false;pointer=null;lastT=null;if(frame)cancelAnimationFrame(frame);frame=0;
+    stage.dataset.tracking='false';stopFollow.hidden=true;
+    if(moved&&!motion.matches)mover.classList.add('is-returning');
+    x=0;y=0;mover.style.transform='translate3d(0,0,0)';
+  }
+  function finishFlip(){
+    clearTimeout(flipTimer);flipTimer=0;flipping=false;flip.classList.remove('is-flipping');wakeTrack();
+  }
+  flip.addEventListener('animationend',e=>{if(e.animationName==='li-backflip')finishFlip();});
+  stopFollow.addEventListener('click',()=>{stopTracking();question.focus();});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&following)stopTracking();});
+  motion.addEventListener?.('change',()=>{if(motion.matches){stopTracking();finishFlip();}});
+  function avatarAction(action) {
+    if(action==='stop_following'){stopTracking();return;}
+    if(action!=='follow_cursor'&&action!=='backflip')return;
+    if(motion.matches){status.classList.remove('sr-only');status.textContent='Avatar motion is off because Reduce Motion is enabled.';return;}
+    if(action==='follow_cursor'){
+      mover.classList.remove('is-returning');following=true;stage.dataset.tracking='true';stopFollow.hidden=false;
+      return;
+    }
+    if(flipping)return;
+    flipping=true;if(frame)cancelAnimationFrame(frame);frame=0;lastT=null;
+    flip.classList.add('is-flipping');flipTimer=setTimeout(finishFlip,1150);
   }
   let history=[],pending=false;
   const secure=location.protocol==='https:' || location.hostname==='127.0.0.1' || location.hostname==='localhost';
@@ -90,6 +145,7 @@ main{display:grid;align-items:center;min-width:0;width:min(var(--max),calc(100% 
     message=message.trim();if(!secure||pending||!message||message.length>600)return;
     const context=history.slice(-4);
     append('user',message);question.value='';stage.dataset.started='true';busy(true);
+    let action=null;
     const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),65000);
     try{
       const response=await fetch(api,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message,history:context}),signal:controller.signal,credentials:'omit',referrerPolicy:'no-referrer'});
@@ -98,17 +154,18 @@ main{display:grid;align-items:center;min-width:0;width:min(var(--max),calc(100% 
       const data=await response.json();
       if(typeof data.reply!=='string'||!data.reply.trim())throw new Error('offline');
       const reply=data.reply.trim().slice(0,3000);
+      action=data.avatar_action;
       append('assistant',reply,offerLinks(data.sources));
       history.push({role:'user',content:message},{role:'assistant',content:reply.slice(0,600)});
       history=history.slice(-4);
     }catch(error){
       append('assistant',error.message==='busy'?'The AI is handling another request. Try again in a moment.':'The AI is unavailable right now. Please try again in a moment.');
       if(!question.value)question.value=message;
-    }finally{clearTimeout(timer);busy(false);}
+    }finally{clearTimeout(timer);busy(false);if(action!==null)avatarAction(action);}
   }
   composer.addEventListener('submit',e=>{e.preventDefault();run(question.value);});
   question.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();composer.requestSubmit();}});
-  reset.addEventListener('click',()=>{if(pending)return;history=[];transcript.replaceChildren();question.value='';reset.hidden=true;stage.dataset.started='false';stage.dataset.pose='idle';question.focus();});
+  reset.addEventListener('click',()=>{if(pending)return;history=[];stopTracking();finishFlip();transcript.replaceChildren();question.value='';reset.hidden=true;stage.dataset.started='false';stage.dataset.pose='idle';question.focus();});
 })();
 </script>
 </body>
