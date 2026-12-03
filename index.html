@@ -28,7 +28,7 @@ h1{font-size:clamp(2rem,5.2vw,3.7rem);letter-spacing:-.063em;line-height:1.05;ma
 <header class="site-head"><nav class="site-nav" aria-label="Site navigation"><a class="brand" href="./" aria-current="page">Lixiao Kuang</a><a class="contact" href="contact/">Contact</a></nav></header>
 <main>
 <section class="assistant" aria-labelledby="assistant-title">
-<header class="panel-head"><p class="kicker">Portfolio AI</p><h1 id="assistant-title">Ask about my work.</h1><p class="intro">Ask this AI guide about Lixiao’s projects and experience. It uses public portfolio information and can point you to the relevant page.</p></header>
+<header class="panel-head"><p class="kicker">Lixiao - AI</p><h1 id="assistant-title">Ask about my work.</h1><p class="intro">Ask this AI guide about Lixiao’s projects and experience. It uses public portfolio information and can point you to the relevant page.</p></header>
 <div class="transcript" id="transcript" role="log" aria-live="polite" aria-label="Conversation" tabindex="0"></div>
 <div class="prompts" aria-label="Suggested questions"><button type="button" class="prompt">What AI projects has Lixiao built?</button><button type="button" class="prompt">What did Lixiao do in robotics?</button><button type="button" class="prompt">Where can I see Lixiao’s games?</button></div>
 <form class="composer" id="composer">
@@ -64,7 +64,7 @@ h1{font-size:clamp(2rem,5.2vw,3.7rem);letter-spacing:-.063em;line-height:1.05;ma
   }
   function append(kind,value,paths=[]) {
     const msg=document.createElement('div');msg.className='message '+(kind==='user'?'user':'assistant-reply');
-    const who=document.createElement('span');who.className='sender';who.textContent=kind==='user'?'You':'Portfolio AI';msg.append(who,document.createTextNode(value));
+    const who=document.createElement('span');who.className='sender';who.textContent=kind==='user'?'You':'Lixiao - AI';msg.append(who,document.createTextNode(value));
     if(paths.length){
       const sources=document.createElement('span');sources.className='sources';sources.setAttribute('aria-label','Portfolio pages');
       for(const p of paths){if(!known.has(p))continue;const a=document.createElement('a');a.href=p;a.textContent=known.get(p);sources.append(a);}
