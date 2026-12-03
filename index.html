@@ -55,7 +55,7 @@ main{display:grid;align-items:center;min-width:0;width:min(var(--max),calc(100% 
 </form>
 </section>
 </main>
-<footer id="privacy-note" class="foot"><label style="display:inline-flex;align-items:center;gap:.45rem;"><input type="checkbox" id="cloud-consent" style="accent-color:#eee;"> Allow eligible questions to be sent to OpenAI</label><br><label style="display:inline-flex;align-items:center;gap:.45rem;"><input type="checkbox" id="discord-consent" style="accent-color:#eee;"> Share this question with Li in a private Discord channel</label><br>Please don’t share private information.</footer>
+<footer id="privacy-note" class="foot"><label style="display:inline-flex;align-items:center;gap:.45rem;"><input type="checkbox" id="cloud-consent" style="accent-color:#eee;"> Allow eligible questions to be sent to OpenAI</label><br>Please don’t share private information.</footer>
 <div id="avatar-layer" class="avatar-layer" aria-hidden="true"></div>
 <div id="tag-timer" class="tag-timer" aria-hidden="true" hidden><span>Give Li a head start</span><strong>3</strong></div>
 <script>
@@ -317,13 +317,11 @@ main{display:grid;align-items:center;min-width:0;width:min(var(--max),calc(100% 
     if (mode==='tag' && !isVerbalTag(message)) { stopTracking(); finishFlip(); }
     const context=history.slice(-4);
     const cloudConsent=document.querySelector('#cloud-consent').checked;
-    const discordConsent=document.querySelector('#discord-consent').checked;
-    document.querySelector('#discord-consent').checked=false;
     append('user',message);question.value='';busy(true);
     let action=null;
     const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),65000);
     try{
-      const response=await fetch(api,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message,history:context,cloud_consent:cloudConsent,discord_consent:discordConsent}),signal:controller.signal,credentials:'omit',referrerPolicy:'no-referrer'});
+      const response=await fetch(api,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message,history:context,cloud_consent:cloudConsent}),signal:controller.signal,credentials:'omit',referrerPolicy:'no-referrer'});
       if(response.status===429){
         const limit=await response.json().catch(()=>null);
         if(limit?.code==='daily_ip_limit'){append('assistant','Daily limit reached for this connection. Try again after midnight Eastern time.');if(!question.value)question.value=message;return;}
