@@ -46,7 +46,7 @@ main{display:grid;align-items:center;min-width:0;width:min(var(--max),calc(100% 
 <script>
 (() => {
   'use strict';
-  const api = 'https://api.lixiaok.com/v1/chat';
+  const api = location.hostname === 'chat.lixiaok.com' ? '/v1/chat' : 'https://api.lixiaok.com/v1/chat';
   const transcript=document.querySelector('#transcript'), composer=document.querySelector('#composer'), question=document.querySelector('#question');
   const send=document.querySelector('#send'), reset=document.querySelector('#reset'), status=document.querySelector('#status');
   const known=new Map([['/ai/','Applied AI projects'],['/engineer/','Project Engineering'],['/games/','Game portfolio'],['/contact/','Contact Lixiao']]);
