@@ -1252,6 +1252,10 @@ body{background:#f7f6f1}
 .hero-band{color:#f8f7ef;background:radial-gradient(ellipse at 90% -20%,#3a4c59 0%,transparent 51%),#101720}
 .hero-band::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(#eef5fc0a 1px,transparent 1px),linear-gradient(90deg,#eef5fc0a 1px,transparent 1px);background-size:40px 40px;mask-image:linear-gradient(90deg,transparent 0%,#000 70%)}
 .hero-band{position:relative}
+#work .hero-band{display:flex;min-height:calc(100vh - var(--portfolio-header-height,73px));min-height:calc(100dvh - var(--portfolio-header-height,73px))}
+#work .hero-band>.shell{display:flex;flex-direction:column;margin-block:0}
+#work .hero-band .hero{flex:1}
+
 .hero-band .hero,.hero-band .case-index{position:relative}
 .hero-band .hero{padding-block:clamp(52px,7vw,98px) clamp(32px,5vw,66px);grid-template-columns:minmax(0,.95fr) minmax(0,1.13fr);gap:clamp(28px,4.3vw,68px)}
 .hero-band .location{color:#ffd0a2;letter-spacing:.14em;font-size:11px}
@@ -1780,6 +1784,13 @@ body{background:#f7f6f1}
 </footer>
 
 <script>
+const portfolioHeader=document.querySelector('.site-head');
+function syncPortfolioHeaderHeight(){
+  document.documentElement.style.setProperty('--portfolio-header-height',portfolioHeader.getBoundingClientRect().height+'px');
+}
+syncPortfolioHeaderHeight();
+if('ResizeObserver' in window) new ResizeObserver(syncPortfolioHeaderHeight).observe(portfolioHeader);
+else window.addEventListener('resize',syncPortfolioHeaderHeight);
 const previewMedia = {"screen-quote.png":"assets/screen-quote.png","screen-quote-phone.png":"assets/screen-quote-phone.png","screen-workbench.png":"assets/screen-workbench.webp","screen-workbench-phone.png":"assets/screen-workbench-phone.webp","screen-orders.png":"assets/screen-orders.png","screen-orders-phone.png":"assets/screen-orders-phone.png","screen-academy.png":"assets/screen-academy.webp","screen-academy-phone.png":"assets/screen-academy-phone.webp","screen-copilot.png":"assets/screen-copilot.png","screen-copilot-phone.png":"assets/screen-copilot-phone.png"};
 document.querySelectorAll("[data-responsive-image]").forEach(el=>el.srcset=previewMedia[el.dataset.responsiveImage]);
 document.querySelectorAll("[data-image]").forEach(el=>el.src=previewMedia[el.dataset.image]);
