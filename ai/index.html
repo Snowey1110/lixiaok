@@ -1451,21 +1451,13 @@ body{background:#f7f6f1}
 <p class="kicker">
 <i>
 </i>Project gallery</p>
-<h2>Try the workflow<span>.</span>
+<h2>Selected projects<span>.</span>
 </h2>
-<p class="gallery-note">Start in Workbench. Open an app or explore any project below. All demos run on fictional data.</p>
-</div>
-<div class="gallery-filters" role="group" aria-label="Filter projects">
-<button type="button" data-filter="All" aria-pressed="true">All</button>
-<button type="button" data-filter="Applied AI" aria-pressed="false">Applied AI</button>
-<button type="button" data-filter="Operations" aria-pressed="false">Operations</button>
-<button type="button" data-filter="Learning" aria-pressed="false">Learning</button>
+<p class="gallery-note">Explore the interactive demos below. They use fictional data.</p>
 </div>
 </div>
 <div class="cards">
 </div>
-<span class="sr-only" id="filter-update" aria-live="polite">
-</span>
 </div>
 </section>
 </div><div id="experience" data-screen="experience" aria-label="Experience" hidden>
@@ -2857,7 +2849,7 @@ function academyDashboard() {
     return `<li><span class="academy-step">${done?'✓':i+1}</span><strong>${title}</strong><span>${state}</span></li>`;
   }).join('');
   const progress=chapter===1?academy.lessonStep:4;
-  return `${academyChapterCards()}<section class="academy-panel academy-daily-plan">
+  return `<section class="academy-panel academy-daily-plan">
     <div class="academy-panel-top">
       <span class="academy-kicker">${icon('table')} Learner dashboard</span>
       <span class="academy-day">Chapter 0${chapter}</span>
@@ -2873,7 +2865,7 @@ function academyDashboard() {
     </div>
     ${academy.review==='redo'?'<p class="academy-notice" role="status">Your mentor requested a redo. Revisit the current chapter and submit it again.</p>':''}
     <div class="academy-footer"><button class="btn dark" type="button" data-academy-action="continue">${button}</button></div>
-  </section>`;
+  </section>${academyChapterCards()}`;
 }
 
 function academyCertificate() {
@@ -3563,7 +3555,6 @@ for (const project of projects) {
 const galleryMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const twoColumnGallery = window.matchMedia('(min-width: 1121px)');
 const movingCards = new Map();
-const filters = $$('[data-filter]');
 
 function cardPositions() {
   return new Map($$('.project-card:not([hidden])', gallery)
@@ -3578,17 +3569,10 @@ function adjustGallery(expanded, {animate=true,scroll=true,keepVisible=null}={})
   for (const animation of movingCards.values()) animation.cancel();
   movingCards.clear();
 
-  let filter=filters.find(button=>button.getAttribute('aria-pressed')==='true').dataset.filter;
-  if (expanded && filter!=='All' && expanded.dataset.category!==filter) {
-    filter='All';
-    filters.forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.filter===filter)));
-  }
   // Anchor the active project between complete rows and let the remaining
   // cards fill those rows in their original order. Don't re-create the demos.
-  const baseline=[...projectCards.values()];
-  const visible=baseline.filter(card=>filter==='All' || card.dataset.category===filter);
-  const index=visible.indexOf(expanded);
-  const order=visible.slice();
+  const order=[...projectCards.values()];
+  const index=order.indexOf(expanded);
   let single=null;
   if (index>=0 && twoColumnGallery.matches) {
     order.splice(index,1);
@@ -3596,8 +3580,6 @@ function adjustGallery(expanded, {animate=true,scroll=true,keepVisible=null}={})
     if (order.length%2) single=order[order.length-1];
     order.splice(insertion,0,expanded);
   }
-  const visibleSet=new Set(visible);
-  order.push(...baseline.filter(card=>!visibleSet.has(card)));
   const focused=document.activeElement;
   for (const [i,card] of order.entries()) {
     const at=gallery.children[i] || null;
@@ -3606,7 +3588,6 @@ function adjustGallery(expanded, {animate=true,scroll=true,keepVisible=null}={})
     else gallery.insertBefore(card,at);
   }
   for (const card of order) {
-    card.hidden=!visibleSet.has(card);
     card.toggleAttribute('data-project-expanded',card===expanded);
     card.toggleAttribute('data-project-single',card===single);
     const toggle=$('[data-project-toggle]',card);
@@ -3614,10 +3595,9 @@ function adjustGallery(expanded, {animate=true,scroll=true,keepVisible=null}={})
     toggle.setAttribute('aria-expanded',String(card===expanded));
     const title=$('span',toggle).textContent;
     toggle.setAttribute('aria-label',(card===expanded ? 'Collapse ' : 'Expand ')+title);
-    if (!card.hidden) fitGalleryDemo($('.lab',card));
+    fitGalleryDemo($('.lab',card));
   }
   if (focused?.isConnected && gallery.contains(focused) && !focused.closest('[hidden]') && document.activeElement!==focused) focused.focus({preventScroll:true});
-  $('#filter-update').textContent=visible.length+' project'+(visible.length===1 ? '' : 's')+' shown.';
 
   const finalScroll=window.scrollY;
   const last=cardPositions();
@@ -3695,15 +3675,6 @@ gallery.addEventListener('click',event=>{
   showProjectRoute({keepVisible:collapse?card:null});
 });
 
-filters.forEach(button=>button.addEventListener('click',()=>{
-  filters.forEach(item=>item.setAttribute('aria-pressed',String(item===button)));
-  const expanded=$('[data-project-expanded]',gallery);
-  const filter=button.dataset.filter;
-  if (expanded && filter!=='All' && expanded.dataset.category!==filter) {
-    history.replaceState(null,'','#projects');
-  }
-  showProjectRoute({scroll:false});
-}));
 
 for (const link of $$('a[href^="#demo-"]:not([target]):not([data-spotlight-link])')) {
   const match = link.hash.match(/^#demo-(quote|workbench|orders|academy|copilot)(?:\/(screen|[0-2]))?$/);
