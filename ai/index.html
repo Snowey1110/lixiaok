@@ -1051,6 +1051,31 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 #workbench-demo .workspace-bar nav button {color:#514c5d}
 #workbench-demo .workspace-bar nav [aria-pressed="true"] {color:#6242a4;background:#f2eef8}
 #workbench-demo .workspace-app-card {position:relative}
+
+#workbench-demo .workspace-app-locked{cursor:not-allowed}
+#workbench-demo .workspace-app-locked:focus-visible{outline:2px solid #846bc9;outline-offset:2px}
+#workbench-demo .workspace-locked-mark{display:inline-flex;align-items:center;color:#6242a4;min-height:29px;padding-top:5px}
+#workbench-demo .workspace-lock-overlay{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;background:#201633dc;color:#fff;opacity:0;transition:opacity .16s}
+#workbench-demo .workspace-lock-overlay svg{width:37px;height:37px}
+#workbench-demo .workspace-app-locked:focus-visible .workspace-lock-overlay{opacity:1}
+@media(hover:hover){#workbench-demo .workspace-app-locked:hover .workspace-lock-overlay{opacity:1}}
+@media(prefers-reduced-motion:reduce){#workbench-demo .workspace-lock-overlay{transition:none}}
+#orders-demo .order-overview{grid-template-columns:repeat(4,minmax(0,1fr));margin:0 0 13px}
+#orders-demo .order-shipment{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;border:1px solid #e3dce0;border-radius:8px;padding:11px 12px;margin:12px 0;color:#202633;background:#fff}
+#orders-demo .order-shipment p{margin:4px 0 0;color:#4f5865;font-size:12px}
+#orders-demo .order-steps .order-current,#orders-demo .order-current .order-step-number{background:#b02341;color:white}
+#orders-demo .order-done .order-step-number,#orders-demo .order-status[data-stage="4"]{background:#def4e5;color:#1b6340}
+#orders-demo .order-timeline .order-done:not(:last-child)::before{background:#8cc3a5}
+#orders-demo .order-history{margin:14px 0}
+#orders-demo .order-history h5{margin:0 0 8px;font-size:15px}
+#orders-demo .order-history ol{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+#orders-demo .order-history li{position:relative;display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:8px;align-items:start;font-size:13px}
+#orders-demo .order-history li + li::before{content:"↑";position:absolute;top:-15px;left:8px;color:#68727f;font-size:13px;line-height:1}
+#orders-demo .order-event-marker{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#def4e5;color:#1b6340;font-weight:700}
+#orders-demo .order-history small,#orders-demo .order-history time{display:block;color:#505967;font-size:11px}
+#orders-demo .order-history time{white-space:nowrap}
+@media(max-width:620px){#orders-demo .order-overview{grid-template-columns:1fr}}
+
 #workbench-demo .workspace-app-card .workspace-open::after {position:absolute;inset:0;content:""}
 #workbench-demo .workspace-app-card [data-workspace-save] {z-index:1}
 #workbench-demo .workspace-app-card:has(.workspace-open:focus-visible) {outline:2px solid #846bc9;outline-offset:2px}
@@ -1817,7 +1842,7 @@ const projects = [
   },
   {
     id: 'copilot', title: 'AGV Copilot', category: 'Applied AI', color: 'mint',
-    summary: 'Walk through vehicle diagnostics, Ask AI, and the K15 map tutorial under Configuration.',
+    summary: 'Start with an interactive K15 map tutorial, then explore vehicle diagnostics and Ask AI.',
     notes: [
       ['Knowledge retrieval', 'Ask AI matches questions to fictional project documents and shows the source. The vehicle dashboard, setup, and action history use the original desktop layout.'],
       ['Demo corpus', 'The public demo uses sample documents and runs locally in the browser.']
@@ -2336,7 +2361,7 @@ const workbench = {
 
 const workspaceArt = {"quote": "data:image/webp;base64,UklGRlAKAABXRUJQVlA4IEQKAADwMwCdASrwAIUAPikSh0KhoQqtbloMAUJZwaL3AHOZAexXLv7z+0dBj4xJWfePof7b1o/pH/neqf1DPMv+1Xq3+mr/h78R6LvTTfuRgwGqQNIsf3MlbD3+LnlsoaxGreBBjbV6pj/2ANzNG2ALkh6bjfKdc80fbdzWzprOMe5g57drEvSTYzcYQR0u6UQ8Dk/IWaelRYa8Ml/e2x3aJ7g6boeDkfWhzOoeYV9N+sIMBKnjia5r+9BvdOHPGig9KeWtJ292GUfmNxdaNmvXR2QLEtyPRByxobDoAbXG9KnpdtSmfjaFTLIIndBiWNMOL76erB63Ym+y2GyO3YB5lqJ8XsEry8HR7ywnN2p2ZKMNuySe49dFmXbXhQvLstfHmGqTDw/Lyvdy40ZrLLl1DrbGbHFXlBHt/pau53tS87hWBbvP8RYWdL/HZpMZwHuo9OF5L02s3o2Xs5katsihfDIVD5ujVQQndFZF5oqks7LWjbf+EQL98L5AjcOoAo6veCcMIofjH+YFF3HbOF16HCSpM3WeJOMnb3UsE93+xfaOG+c18lK16KAAAP7+fmP0xiztU/kS/G+u5ILPjroIpeAbDjBcjFJqr7XTjchiNph3B/QkUAp8z2lzvFzIoCJl8t/NbnSPdafmWqGGrhnpH+No11pTLVpHRrDe4yTlJtl9URTS11U7j/LFm2Fq03ALb1GasSbxGojIInFZIsAkYXDNxjI3rlsd6Laly0NcP5EeaEcdn8mFOdxAe4kudj4hY6fbPKqI/3uFJ9DeIYofuP2iodQNg7w3HKFc7Oo21bsVHwLOTwampWh/HJbx1BIC9zfZgdATzx4B7+qt8htcoNYnPuWvoUTo2Fr/f01aTon9MEBtrdATwiTycftMuKcwfBlpqDk0VKq/weSdqn7cdh4AERtqENx//hnnr4j/cHJ2VODbfX/VYyVPxkQoZ8lKdqD/rv73rSXK6nH5EaNWu8KBeMZ3E4serzpua+IByqO7n2aiko/emY6utKV91+/DYdDKDOeyfOzn8y6UjRg/XE/TRYfnGrNAGu3I5e7B4KlQDOQeBCUkj7+qxwTaSVaookCN9Op/ig8Ig/M5FgGfLpS3PCRj+76oNdg2cGkrnVkIzBIS/K3JCNlMr4ItjY1Co4dDM1vndv9ZbSUpLWq7kwUAKKxXloIK+wCvxGg7NfTwnjvjB0K9pypqOh1PH8j84Y+kbX3EWCoGPz4cNESYgGR3eW7DzKWHB36MjzCQ4UH4rK7U895W1lEwTs8LCejIrmV4JLdNLytUX3lRps/EfXbcyX/u/HuKLKBnE7qRcvtYm3Oa5svuJSbY6JF5DSbHMqHPHMore4ukPSRsLfxHjTNTAsEN1K4aWcpJq8xHCdM8tZHdRkkX9xRPCseZChjI4hkJRPwG2RwFZBsE0MEh6+IorUmZLxPDPDbqeOl0OUxeeJV28d8UpcTFYC8vAnK9CFgBoe1EhHR2qqbRqJulcToEoiMcCvNT2b0ZRlIdhpO6WxW0Nt8rPkQ8lS0GXw4C30jL5onHK6v9gQpOUH7tXtNzY0jeS+WzehGPq9PUaIEAL76xC4syaUxt0H4JZLtA8ML1l08JuYZdurMmNA22FnJ0rR5fpdIyLl/MR8FDDNVC2FH/1UHaS4nKQQuDwzFlOfApJlsy2CVKPN4eJ1YFG4R4vJ5TLmSNxdTkuk7fnsToe6ZpcjSKl2r9NPJKF5NQNn34/+zM73f9FplOTRAk4TCdKjfr/Q2KJmjvBb7dztVxWtBDfuS00NbkyYdIM339Llfw1Ku9qe38TssTQ+dj7FauZB9v4RRK7nFIvHp/45qYkOwQ1KQivaMgORK+VSGIcj1lqDaXhh1o7z0daddzbiH6Uz0803Eje2VJxMQQ6/POT09VoQaYazd8FzWh83IQXXgGl9mqRnkk7QQw/TEmcJpaHSXhaCAnnoVkCr5nKzflk1bFhLrhJvGaIJGgQq5+VLK/xX+jsC1+Udi8wqt1f4neolwuawMqC82gwD9zrWLU/mR3h6WgxoCdpPme1+/2FZ4AUzZODirjFJtnJgrRzzr3WNJfiRr0tJYox8434a9nH6vZlTgBB5Z9KEu3pVMCcCx0lmFcb51fZC91mMcm2lrt6jwdnbWVOaWWnmFjxyz13Hr/txfl3odyqxfXp4MpHW+30023XKhotwgiO65Zv3/mwuzt7LSH3wC84jWQd6kCcqKvMuo400w65P4WqfBYrlg+ZFSPycU8RgZo0XACTt98b2yRLz7IMxPM6Kxb8iz9Ur7632iebXFmltsUzyM5eO42oLjg2pdImQupWOLffVvYWBC9usDXijGjkYByIlX5CmyxHGdr88Erit/RqOiDug5FJ4xGMERXZKgcU3fXut9jqkbEFO/okPiEJ/3NPmVd//h0Y851Ca9sKVzgUjIeDuT20WfAGuNFxmIHFY7sQwUljMelIFEIyDtMeg050/IpTffU/bzdVeAFHU+J9CuLSQ6nRUaawzQhZN1PDS6YE5/+EYuByoBbQs6YXKEZ/Onoyoh/JTN098Ga7wwHK6powGoYr8JCBlgL/kRhMREsU8lDjdawpTSAuDkmVXaffX2tVR9+iJkBybm733A6wPbkbmXJHLeS26rg5ZPx5jbsNyWNFdgM3tuhBL1Re1+/YYKsR53bvey6aXMnKscAxiND1lvftvUnra3g0VMXv01QsqWZ5EQ7J8oeUPwp7+tJ2fn3RD949lHFZGBR2c56Jca6W66Vv/CXN7nfUa80S5F8UYLzFsmpCmD7lvuv5KOVheHzDWoRG7zJh53lduJbI5Z45PDlP2M4LveRy2nIZy5oNYFpMdOk/Gqs6+FALrjAeVRVuLsynRjXpCYp+7rXP3zLr520r6cdX0L948g66EUUpkElwhSZ116umjXRblec9bDPFsfKwDUYUeA0/doFUj8CskdZwtc3axOyFsiSJ2r+pDewr13zG/5LR0vafdQnXS39ZBduyzmMwNEuBVHu7LCbpdo7kc/b0mjLjQY4twjJ3284mStfUlf8i8QYqVoxPkeTmuTusS9VCYJWLkgHQsFHYtFjFBlAQ48SMi8/hKYcNM5YIfasiCquBL2jYIW5+xCh0GiSrdDea5DtQYIrJ5kXV9HxxekNfV5a8wQALet+EAi2SWJlMOfcY6IGQU83f8aM75AosAWmSvD7lYu2yWedl6MrgwdIln+d+ccXgz/NDjWqA+lL+SUB82mme3yhnlSrtMSmU8JQ7gFukwDCAwGxaruNIaGlx1h9gnG01QDZ0qtqYBgmRUWgTwPoowerksVUyRvt0f2bIw534zAzsiU4n34Y32QiJkiQ7iOOiLKQ0tZBzz8gaqgThshr5AEb9Ls0AptyeIY6sPxox16bF+OQ4kjGUikoDe+QtEMIhhnBDaIMq2s2weQOds5CsTbnnwllnEhkkG5tPpnDruyekb8GP0RL9mb0KutT/UFlc5/0zCXBohRzehi/WzcY8XEorjLNcvAAAAA=", "service": "data:image/webp;base64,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", "orders": "data:image/webp;base64,UklGRggFAABXRUJQVlA4IPwEAACwHgCdASrwAIcAPikUiUMhoSERGOQwGAKEtLdsq6HdKAbbMzjBXPF6vUBt7buZ3oe2N7LpRLrbjcbRjMEad4TMhs5DMbJVdMBk0UgI9ATW9LEs5W0Gfe1E5Yp6wntMdoWVY/9e2/0gRypOuz9QpEeM/UICfhmDlMpE9+5qq6lz2TNW+zP0COIeNB+ueBDNXTCs4srCQQ1wZF+SacYJLmklyjMshlf8b1V4ogX/q6eZoogN369arE+xQi4JhPuuwEKJH7G/W1aSghUfZTX4d5UfXoTY+Tr6YktX4iFjS4rDetfNrr7zsjxfB8Wpg5XihMMZuri37g+iFjUeg7qDEAD+/ooTPujoHyY8YsN2k6k4EtexjodgFShBknxm2U+hlp7lSRHDVzem8zPxV42WhKIpIq0KvZScqETI9DB7F6nrPGcS6tYu3qEcJUQa1ZnbKa7h8Te96Zh/SMncK8fOg4eRHbX63tSXDYMwW83xSDvIL4XR+AtJShkd2znk6kejWvYFJgGoAU64jK1U39E6HbvFtrs0NMGW6VOysyTzpdXdsytHazrQRIaahiF7k0qkrPJQsRJATPe79+aO369fTPePFU0AE2duhB5jSIIr56n9u12Kd+8p0iWdfyocZGJFEsd1xyNoX7jcJYPp+ntrBuKZSuHdmm5dzqujV+YMBI08NWWLQfkz7X4OH5IMvCQqzZNzAL83UuyyIrrpnMqxOOIbF/C18fgCr3Ct1hiBBfzUWAbElXhuacVraEQcI4dw+ZLt11MO5w/m02/op58UqjyvDZj2MxpoUyDsD4qhWCigz4C4e4HpcGZxtRxOE+oNAwnTGyHTjOlW9sV9H7EFpI9iGD5PRjyuNI9AzKVWzItqYj68J32dqEjCmqFvVIX1+0TVFPYBko3pXASfwsae/4Z6zqslKuw96hMLZ1sDul5ZUk11lKtvu6Z6fI+zfEyTurre7Byb4een8ZERolb/3zo1SeFlSRGSM3GfIFVj7zoPHa12yG3oOGjr0Jt3Nlem1wV4OVxvX3cmlI3wCyUOUIY68vXyXhyH2Vrj/iD4iFGIJl0S4oULqAxVKMHvDKNNYMubLGpfFVi1+PafOMtFbG5cO8ISYTUiXuTE4tH6MF8vdwDyw6Pv+YqsxHJ1/E+q1h99DVO69ijHLqa3rYrOxaU2eVk6Gt1p28UUFn6/mZ7MkWYG94odqJ1YptER0xQaosVa6hpa3x6+Vm0Zu/CnjYA2Sz7fKFdGzIiH8aCwv4EB54QeKUsvdYjvyQdt6tKXURP7DzDmB94A8n6B2PtBClU5Bh71WUle+uKN1uo4JCISi99IskmIWtF3pItKVvLaqV452BeoVAc58V15naAciEMS/9xlU7xynzB/5t6A+ZRyqy6uixTV4VG7mD744u/Ap1zBPamzPC9lxQLIF9syAYpSOCaRrGoFLP82mVjZWpCTwyS/rzUDFahPj6UVCUUwbHN0kkdfQweD0ur6DiemQzzRdsllQDj0oLdbDMqv7wxU9r4NnyzL6U8sHqnn6ilNn7pZTCuAPV3u3XibTJF+DCJe387IHgfayJVbkc+ZBi6G2AVPJu48rxNUWSEgovjLZPUxlj2GQ/47tSueot4jCni2XG+hROCgINCVYWegxIk41mAZQQLBlC/yPfKNlyyO8jE+wmW8T8fbnQvD5S4AnODQ/vJKVovPvZAAAAAA", "academy": "data:image/webp;base64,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", "safety": "data:image/webp;base64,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", "reimbursement": "data:image/webp;base64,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"};
 const workbenchApps = [
-  { id:'reimbursement', name:'Reimbursement Helper', category:'Finance', color:'lilac', note:'Organize sample expenses into a reimbursement summary.', keywords:'expense expenses receipt receipts travel mileage' },
+  { id:'reimbursement', name:'Reimbursement Helper', category:'Finance', color:'lilac', locked:true, note:'This tool is not available in the public demo.', keywords:'expense expenses receipt receipts travel mileage' },
   { id:'quote', name:'Parts Quotation', category:'Operations', color:'cream', note:'Prepare a quote for replacement parts.', keywords:'quote pricing stock shipping catalog' },
   { id:'service', name:'After-Sales Service Report', category:'Reporting', color:'mint', note:'Draft a service visit report from project notes.', keywords:'repair support report after sales' },
   { id:'orders', name:'Parts PO Tracking', category:'Operations', color:'blue', note:'Look up an order and follow its shipment.', keywords:'tracking purchase order shipment delivery' },
@@ -2345,7 +2370,11 @@ const workbenchApps = [
 ];
 const workbenchDemoRoutes = new Set(['quote','orders','academy']);
 
+function workspaceLockIcon() {
+  return '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></svg>';
+}
 function workspaceOpenApp(app, className='workspace-open') {
+  if (app.locked) return `<span class="workspace-locked-mark">${workspaceLockIcon()}<span class="sr-only">Locked</span></span>`;
   return workbenchDemoRoutes.has(app.id)
     ? `<a class="${className}" href="#demo-${app.id}/screen" data-workspace-demo aria-label="Open ${app.name}">Open app <span aria-hidden="true">→</span></a>`
     : `<button class="${className}" type="button" data-workspace-tool="${app.id}" aria-label="Open ${app.name}">Open app <span aria-hidden="true">→</span></button>`;
@@ -2419,11 +2448,12 @@ function renderWorkspaceApps() {
   });
   $('.workspace-app-grid').innerHTML = apps.map(app => {
     const saved = workbench.saved.has(app.id);
-    return `<article class="workspace-app-card workspace-${app.color}">
+    return `<article class="workspace-app-card workspace-${app.color}${app.locked?' workspace-app-locked':''}" ${app.locked?'tabindex="0" aria-label="Reimbursement Helper, locked"':''}>
       <header><img src="${workspaceArt[app.id]}" alt="" width="515" height="242">
-        <button type="button" data-workspace-save="${app.id}" aria-pressed="${saved}" aria-label="${saved ? 'Remove saved app' : 'Save'} ${app.name}">${saved ? '★' : '☆'}</button>
+        ${app.locked?'':`<button type="button" data-workspace-save="${app.id}" aria-pressed="${saved}" aria-label="${saved ? 'Remove saved app' : 'Save'} ${app.name}">${saved ? '★' : '☆'}</button>`}
       </header>
       <div class="workspace-app-info"><span>${app.category}</span><h4>${app.name}</h4><p>${app.note}</p>${workspaceOpenApp(app)}</div>
+      ${app.locked?`<div class="workspace-lock-overlay" aria-hidden="true">${workspaceLockIcon()}</div>`:''}
     </article>`;
   }).join('');
   $('.workspace-filter-result').textContent = apps.length ? '' : workbench.filter === 'saved'
@@ -2454,20 +2484,6 @@ function askWorkspace(question) {
 }
 
 const workspaceLocalTools = {
-  reimbursement: {
-    fields:`<label>Trip or project<input name="project" value="Demo site visit" maxlength="90" required></label>
-      <div class="workspace-tool-fields">
-        <label>Travel (USD)<input name="travel" type="number" min="0" max="10000" step=".01" value="42" required></label>
-        <label>Meals (USD)<input name="meals" type="number" min="0" max="10000" step=".01" value="25" required></label>
-        <label>Other (USD)<input name="other" type="number" min="0" max="10000" step=".01" value="12" required></label>
-      </div>`,
-    action:'Calculate summary', download:'demo-expenses.txt',
-    result:data => {
-      const cost = key => Math.round(Number(data.get(key))*100);
-      const total = ['travel','meals','other'].reduce((sum,key)=>sum+cost(key),0);
-      return `${data.get('project')}\nTravel: ${money(cost('travel'))}\nMeals: ${money(cost('meals'))}\nOther: ${money(cost('other'))}\nTotal: ${money(total)}`;
-    }
-  },
   service: {
     fields:`<label>Project<input name="project" value="Demo Market" maxlength="90" required></label>
       <label>Issue<textarea name="issue" rows="2" maxlength="500" required>Receiving checklist needs the new carton reference.</textarea></label>
@@ -2491,6 +2507,7 @@ const workspaceLocalTools = {
 function openWorkspaceTool(id) {
   const tool = workspaceLocalTools[id];
   const app = workbenchApps.find(app => app.id === id);
+  if (!app || app.locked || !tool) return;
   const panel = $('[data-workspace-panel="tool"]');
   panel.innerHTML = `<button type="button" data-workspace-view="workspace" class="workspace-back">← Workspace</button>
     <h4>${app.name}</h4><p>${app.note}</p>
@@ -2660,8 +2677,13 @@ const orders = [
     nextLabel:'Delivered', nextDate:'Nov 29'
   }
 ];
-const orderSteps = ['Approved','Ordered','In transit','Delivered','Confirmed'];
-let lastOrder = 'PO-1042';
+const orderSteps = ['Request','Approval','Tracking','Delivery'];
+const orderHistory = {
+  'PO-1042': [[2,'Dec 1','Carrier picked up the package'],[1,'Nov 29','Request approved'],[0,'Nov 28','Request submitted']],
+  'PO-1043': [[1,'Dec 2','Request approved'],[0,'Nov 30','Request submitted']],
+  'PO-1044': [[3,'Nov 29','Carrier confirmed delivery'],[2,'Nov 27','Carrier picked up the package'],[1,'Nov 25','Request approved'],[0,'Nov 24','Request submitted']]
+};
+let lastOrder = '';
 
 function orderSamples() {
   return orders.map(order => `<button type="button" data-order="${order.id}" aria-pressed="${lastOrder === order.id}">
@@ -2673,13 +2695,13 @@ function ordersView() {
   return `<div class="order-tracker">
     <div class="order-appbar">
       <strong class="order-demo-mark">Demo Project</strong>
-      <strong>Order tracking</strong>
+      <strong>Parts PO Tracking</strong>
       <span class="order-demo-badge">Demo data</span>
     </div>
     <div class="order-workspace">
-      <p class="order-eyebrow">Grocery order tracking</p>
-      <h4>Track your grocery order</h4>
-      <p class="order-description">Enter a sample PO number to check order and shipping status.</p>
+      <p class="order-eyebrow">Purchase Order Tracker</p>
+      <h4>Track an order</h4>
+      <p class="order-description">Enter a PO number or choose a sample to see its progress.</p>
       <div class="order-panel order-search">
         <form id="order-form" class="order-form">
           <label for="order-id">PO number</label>
@@ -2717,11 +2739,12 @@ function lookupOrder(value, showResult = false) {
     notice.textContent = typed ? 'No matching demo order. Three sample orders are available.' : 'Choose one of the three demo orders.';
   } else {
     const timeline = orderSteps.map((step, index) => {
-      const done = index < order.stage || order.stage === orderSteps.length - 1;
-      const current = index === order.stage && !done;
+      const activeStep = order.stage===1 ? 2 : order.stage;
+      const done = index < activeStep || activeStep >= orderSteps.length;
+      const current = index === activeStep && !done;
       return `<li class="${done ? 'order-done' : current ? 'order-current' : 'order-upcoming'}" ${current ? 'aria-current="step"' : ''}>
         <span class="order-step-number" aria-hidden="true">${done ? '✓' : index + 1}</span>
-        <span class="order-step-info"><strong>${step}</strong><small>${order.dates[index] || 'Upcoming'}</small></span>
+        <span class="order-step-info"><strong>${step}</strong><small>${done ? 'Complete' : current ? 'Current step' : 'Upcoming'}</small></span>
       </li>`;
     }).join('');
     const itemRows = order.items.map(([code, item, quantity, unit]) => `<tr><td><strong>${item}</strong><small>${code}</small></td><td>${quantity} ${unit}</td></tr>`).join('');
@@ -2730,16 +2753,27 @@ function lookupOrder(value, showResult = false) {
         <div><div class="order-result-label">Purchase order</div><h4 id="order-result-title">${order.id}</h4></div>
         <span class="order-status" data-stage="${order.stage}">${order.status}</span>
       </div>
+      <ol class="order-timeline order-overview" aria-label="Order milestones">${timeline}</ol>
       <div class="order-update" data-stage="${order.stage}">
         <div><strong>${order.headline}</strong><p>${order.detail}</p></div>
         <div class="order-next-date"><span>${order.nextLabel}</span><strong>${order.nextDate}</strong></div>
       </div>
-      <ol class="order-timeline" aria-label="Order milestones">${timeline}</ol>
+      <div class="order-shipment">
+        <div><strong>Shipment tracking</strong><p>${order.stage===1?'Waiting for carrier pickup.':order.stage===4?'All reported packages delivered.':'1 demo package · Carrier pickup confirmed.'}</p></div>
+        <span class="order-status" data-stage="${order.stage}">${order.stage===1?'Not shipped':order.stage===4?'✓ Delivered':'In transit'}</span>
+      </div>
+      <div class="order-history">
+        <h5>Status history</h5>
+        <ol aria-label="Most recent update first">${orderHistory[order.id].map(([step,date,event],idx)=>`
+          <li ${idx===0?'data-latest':''}><span class="order-event-marker" aria-hidden="true">${idx===0&&order.stage<4?'●':'✓'}</span>
+            <div><strong>${event}</strong><small>${orderSteps[step]}${idx===0?' · Latest update':''}</small></div><time>${date}</time>
+          </li>`).join('')}</ol>
+      </div>
       <details class="order-items">
         <summary>Order details · ${order.items.length} ${order.items.length === 1 ? 'item' : 'items'}</summary>
         <dl class="order-fields">
           <div><dt>Customer</dt><dd><span class="order-mask" role="img" aria-label="Demo customer name covered"></span></dd></div>
-          <div><dt>Tracking number</dt><dd>${order.stage >= 2 ? '<span class="order-mask" role="img" aria-label="Demo tracking number covered"></span>' : 'Pending'}</dd></div>
+          <div><dt>Tracking reference</dt><dd>${order.stage >= 2 ? 'DEMO-'+order.id : 'Not assigned'}</dd></div>
         </dl>
         <table class="order-item-table"><thead><tr><th scope="col">Item</th><th scope="col">Quantity</th></tr></thead><tbody>${itemRows}</tbody></table>
       </details>
@@ -2763,7 +2797,7 @@ function wireOrders() {
     const button = event.target.closest('[data-order]');
     if (button) lookupOrder(button.dataset.order, true);
   });
-  lookupOrder(lastOrder);
+  if (lastOrder) lookupOrder(lastOrder);
 }
 
 
@@ -3073,8 +3107,12 @@ function wireCopilot() {
   ];
   const mapZones = ['Receiving dock','Rack aisle','Packing area'];
   const mapZonePoints = [[13,69],[51,42],[83,68]];
+  mappingByVehicle.set(vehicles[0], {
+    path:'new', page:'guide', step:1, viewing:null, scanned:[0],
+    landmark:null, transfer:'Wireless', display:'Point cloud', finished:false, check:false
+  });
   let selected = 0;
-  let view = 'home';
+  let view = 'mapping';
   let showAssistant = false;
   let buttonSize = 'medium';
   let position = [2,2];
