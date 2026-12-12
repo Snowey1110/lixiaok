@@ -38,13 +38,12 @@
 </header>
 <main>
 <section class="assistant" aria-labelledby="assistant-title">
-<div class="stage" id="stage" data-pose="wave" data-started="false">
+<div class="stage" id="stage" data-pose="idle" data-started="false">
 <div class="avatar-field"><div class="scene">
-<button id="meet-li" type="button" aria-label="Play with Li. Tap for a surprise or drag and release." hidden>
-  <canvas width="384" height="288" aria-hidden="true"></canvas>
-  <span class="li-hint" aria-hidden="true"><svg viewBox="0 0 12 12" fill="currentColor"><path d="M2 1h3v2h2V1h3v2h2v4h-2v2H8v2H4V9H2V7H0V3h2z"/></svg>Tap me</span>
-</button>
-<span class="li-feedback sr-only" role="status"></span>
+<a id="meet-li" href="ai/#about" aria-label="About Lixiao Kuang" title="About Li">
+  <span class="initials" aria-hidden="true">LK</span>
+  <canvas width="704" height="544" aria-hidden="true" hidden></canvas>
+</a>
 <div class="avatar-motion"><div class="avatar-flip"><svg class="sprite" viewBox="0 0 64 64" aria-hidden="true" shape-rendering="crispEdges">
 <defs><image id="li-frame" href="data:image/png;base64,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" width="64" height="64" style="image-rendering:pixelated"/><clipPath id="li-crouch-coat"><path d="M20 29H43V40H20Z"/></clipPath><clipPath id="li-shoes"><rect x="24" y="52" width="19" height="8"/></clipPath><clipPath id="li-crouch-head"><rect x="17" y="4" width="29" height="24"/></clipPath><clipPath id="li-raised-clip"><path d="M0 0H64V31H41V34H39V39H38V45H64V64H0Z"/></clipPath></defs>
 <g class="pose idle"><use href="#li-frame"/><path fill="#e8b492" d="M29 23h1v1h4v-1h1v2h-1v1h-5z"/><path fill="#f0c09e" d="M30 24h4v1h-4z"/><path fill="#a66a5b" d="M31 23h2v1h-2z"/></g>
@@ -80,7 +79,7 @@
   <div class="starters" id="starters" aria-label="Suggested questions">
     <button type="button" data-prompt="How did Li go from field robotics to AI?"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16v-4a3 3 0 0 1 3-3h6a3 3 0 0 0 3-3V3m-3 3 3-3 3 3"/><circle cx="4" cy="16" r="2"/></svg>From robotics to AI</button>
     <button type="button" data-prompt="What is the Parts Quotation Desk?"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="3" width="16" height="13" rx="2.4"/><path d="m8 7 5 2.7-5 2.8z"/></svg>Explore a demo</button>
-    <button type="button" data-prompt="Let's play tag!"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 6h8c2.5 0 3.1 1.4 3.6 4l.9 4.6c.4 2.5-1.6 3-3.1 1l-1.9-2.2h-7l-1.9 2.2c-1.5 2-3.5 1.5-3.1-1l.9-4.6C2.9 7.4 3.5 6 6 6Z"/><path d="M5 9.7h3m-1.5-1.5v3m6-1h.1m2-1.3h.1"/></svg>Play tag</button>
+    <button type="button" data-prompt="What is Li’s career history?"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="6" width="16" height="11" rx="2"/><path d="M7 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M2 10q8 3 16 0M10 10v3"/></svg>Work experience</button>
   </div>
 </form>
 </section>
@@ -102,11 +101,6 @@
   function setPose(pose){stage.dataset.pose=pose;layer.dataset.pose=pose;}
   const motion=matchMedia('(prefers-reduced-motion: reduce)');
   setPose('idle');
-  if(!motion.matches) {
-    setPose('idle');
-    setTimeout(()=>{if(stage.dataset.pose==='idle'&&stage.dataset.started==='false')setPose('wave');},280);
-    setTimeout(()=>{if(stage.dataset.pose==='wave')setPose('idle');},1410);
-  }
   const scene=stage.querySelector('.scene'), mover=stage.querySelector('.avatar-motion'), flip=stage.querySelector('.avatar-flip');
   const stopFollow=document.querySelector('#stop-follow'), nav=document.querySelector('.site-head');
   const field=stage.querySelector('.avatar-field'), plane=stage.querySelector('.touch-plane');
@@ -277,7 +271,7 @@
     tagTimer.hidden=true;say.hidden=true;flip.classList.remove('is-hiding','is-rising');flip.classList.remove('is-running');scene.append(mover);mover.style.removeProperty('left');mover.style.removeProperty('top');mover.style.removeProperty('width');mover.style.removeProperty('height');mover.style.transform='translate3d(0,0,0)';
   }
   function finishFlip(){
-    clearTimeout(flipTimer);flipTimer=0;flipping=false;flip.classList.remove('is-flipping');wakeTrack();
+    clearTimeout(flipTimer);flipTimer=0;flipping=false;scene.classList.remove('show-flip');flip.classList.remove('is-flipping');wakeTrack();
   }
   flip.addEventListener('animationend',e=>{if(e.animationName==='li-backflip')finishFlip();});
   stopFollow.addEventListener('click',()=>stopTracking());
@@ -309,7 +303,7 @@
     }
     if(flipping)return;
     flipping=true;if(frame)cancelAnimationFrame(frame);frame=0;lastT=null;
-    flip.classList.remove('is-running');flip.classList.remove('is-hiding','is-rising');flip.classList.add('is-flipping');flipTimer=setTimeout(finishFlip,1150);
+    flip.classList.remove('is-running');flip.classList.remove('is-hiding','is-rising');scene.classList.add('show-flip');flip.classList.add('is-flipping');flipTimer=setTimeout(finishFlip,1150);
   }
   const li=window.LiAvatar?.create({stage,scene,question,motion});
   const commands=document.querySelector('#commands'), menu=document.querySelector('#command-menu');
@@ -337,15 +331,6 @@
     ['games','Discover Li’s games','What games did Li make?'],
     ['contact','Get in touch','How can I contact Li?'],
     ['github','Find public code','Show me Li’s GitHub'],
-    ...(li?[
-      ['dance','Dance with Li','/dance'],
-      ['wave','Wave hello','/wave'],
-      ['jump','Take a leap','/jump'],
-      ['heart','Send a heart','/heart'],
-      ['robot','Launch a tiny robot','/robot'],
-      ['five','High five','/five'],
-      ['nap','Take a power nap','/nap']
-    ]:[]),
     ['flip','Do a backflip','Do a backflip'],
     ['follow','Follow my cursor','Follow my cursor'],
     ['tag','Play tag',"Let's play tag!"],
@@ -384,9 +369,6 @@
     status.textContent='Chat is disabled on this unencrypted page.';
     starters.hidden=true;
   }
-  const tagButton=starters.lastElementChild;
-  function adaptMotion(){tagButton.hidden=motion.matches;}
-  adaptMotion();motion.addEventListener?.('change',adaptMotion);
   if(smallArena.matches)question.placeholder='Ask about Li…';
   function safePath(entry){
     try {
@@ -453,7 +435,10 @@
   }
   function showMenu(filter=''){
     if(pending || !secure)return;
-    matches=shortcuts.filter(([key])=>key.startsWith(filter.toLowerCase()));
+    // Keep the original game commands available only on explicit request.
+    const gameShortcuts=['tag','follow','flip','stop'];
+    matches=shortcuts.filter(([key])=>key.startsWith(filter.toLowerCase()) &&
+      (!gameShortcuts.includes(key)||filter.toLowerCase()===key));
     const exact=matches.findIndex(([key])=>key===filter.toLowerCase());
     if(exact>0)matches.unshift(...matches.splice(exact,1));
     if(!matches.length){closeMenu();return;}
@@ -507,14 +492,6 @@
     if(!secure||pending||!message||message.length>600)return;
     closeMenu();
     if(mode==='tag'&&!isVerbalTag(message)){stopTracking();finishFlip();}
-    const gesture=li&&window.LiAvatar.command(message);
-    if(gesture){
-      if(mode)stopTracking();
-      finishFlip();
-      if(question.value.trim()===message)question.value='';
-      li.play(gesture,true,/[\u3400-\u9fff]/.test(message));
-      return;
-    }
     const context=history.slice(-8);
     const cloudConsent=document.querySelector('#cloud-consent').checked;
     transcript.querySelector('.followups')?.remove();
@@ -537,7 +514,7 @@
       const sources=Array.isArray(data.sources)?data.sources.slice(0,2).filter(s=>typeof s?.url==='string'):[];
       action=data.avatar_action;
       busy(false);append('assistant',reply,sources,message);
-      if(!action)li?.respond(sources[0]?.topic,message);
+      if(!action)li?.respond();
       history.push({role:'user',content:message.slice(0,160)},{role:'assistant',content:reply.slice(0,140)});
       history=history.slice(-8);
     }catch(error){

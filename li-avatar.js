@@ -1,444 +1,218 @@
-// Li's pixel puppet. Geometry uses the same 64-unit grid as the original sprite.
-// Only the existing artwork is sampled. The renderer never reads or sends chat text.
+// A stylized portrait built from a parametric surface. No camera, photos or tracking services.
 window.LiAvatar = (() => {
   'use strict';
-  const {sin, cos, PI, abs, round, min, max, hypot, atan2, acos} = Math;
-  const clamp = (n, lo, hi) => min(hi,max(lo,n));
-  const tau = PI * 2;
-  const ink = '#141d26', mint = '#84efc1', gold = '#ffd48b', pink = '#ff8b9f';
-  const skin = '#f3c6a1', shade = '#e2ab88', white = '#f6fbef';
-  const actions = {
-    wave:   [1500, 'Li waves hello.', '挥挥手'],
-    jump:   [1080, 'Li leaps and lands.', '跳起来'],
-    dance:  [3140, 'Li does a little dance.', '跳个舞'],
-    heart:  [1640, 'Li sends a heart.', '送你一颗心'],
-    five:   [1290, 'High five!', '击掌！'],
-    robot:  [2760, 'Li launches a tiny robot.', '迷你机器人起飞了'],
-    nap:    [4400, 'Li takes a power nap.', '打个盹'],
-    cheer:  [1140, 'Li cheers.', '太棒了'],
-    game:   [1630, 'Game time!', '游戏时间'],
-    nod:    [740, 'Li nods.', '点头'],
-    landing:[720, 'Li lands back on his feet.', '平稳落地']
-  };
-  // Whole phrases keep questions about dancing, coding, or robots in normal chat.
-  const phrases = [
-    ['wave',/^(?:wave(?: (?:at me|to me|hi|hello))?|say hi|挥(?:挥手|个手|手)|打个招呼)$/],
-    ['jump',/^(?:jump(?: up| for me)?|hop|跳(?:一下|起来|一跳))$/],
-    ['dance',/^(?:dance(?: for me| with me)?|do a (?:little )?dance|跳(?:个|支|一支)?舞)$/],
-    ['heart',/^(?:send (?:me )?a heart|show (?:me )?a heart|heart|比(?:个)?心|送我一颗心)$/],
-    ['five',/^(?:high[ -]?five(?: me)?|give me (?:a )?high five|击掌|击个掌)$/],
-    ['robot',/^(?:show (?:me )?(?:your|the|a) (?:little |tiny )?robot|launch (?:the )?robot|召唤(?:小)?机器人|放出小机器人)$/],
-    ['nap',/^(?:take a (?:power )?nap|go to sleep|nap|睡觉|睡一会儿?|打个盹)$/]
+  const {sin,cos,abs,pow,exp,sqrt,max,min,PI,hypot} = Math;
+  const clamp=(v,lo=0,hi=1)=>max(lo,min(hi,v));
+  const smooth=(a,b,x)=>{const u=clamp((x-a)/(b-a));return u*u*(3-2*u);};
+  const g=(v,w)=>exp(-v*v/(w*w));
+  const gaussian=(x,y,w,h)=>g(x,w)*g(y,h);
+  // Smooth cross-sections through the crown, temples, jaw and chin.
+  const sections=[
+    [0,.1,-3,-3],[2,10,7,-15],[6,18,20,-28],[13,25.5,30,-36],
+    [22,30,34,-40],[36,32.2,37,-40],[45,32,38,-38],
+    [54,31.5,36,-37],[63,32,36,-32],[70,31.5,36,-26],[78,30,36,-19],
+    [84,28.5,36,-10],[90,24,35,2],[96,17,36,17],[99,10,34,23],[100,1,30,29]
   ];
-  function command(message) {
-    const q=message.trim().normalize('NFKC').toLowerCase()
-      .replace(/^(?:li[, ]+|(?:can|could|would) you |please |请(?:你)?|你可以|你能)/,'')
-      .replace(/(?: please|吧|吗)?[.!?。]*$/,'').trim();
-    if(/^\/(?:wave|dance|jump|heart|five|robot|nap)$/.test(q))return q.slice(1);
-    return phrases.find(([key,pattern])=>pattern.test(q))?.[0];
+  function profile(y,table=sections){
+    let i=0;
+    while(i<table.length-2 && table[i+1][0]<y)i++;
+    const a=table[max(0,i-1)],b=table[i],c=table[i+1],d=table[min(table.length-1,i+2)];
+    const span=c[0]-b[0],v=clamp((y-b[0])/span),u=1-v;
+    return [1,2,3].map(j=>b[j]+(c[j]-b[j])*v*v*(3-2*v)+
+      span*v*u*(u*(c[j]-a[j])/(c[0]-a[0])-v*(d[j]-b[j])/(d[0]-b[0])));
   }
-  const floats = {
-    heart:['.pp..pp.','prrppppr','prwppppr','rppppppr','.rppppr.','..rppr..','...rr...'],
-    note:['...gggg','...g..g','...g..g','...g.gg','.ggg.gg','.ggg...'],
-    star:['...w...','...y...','..yyy..','wywwwyw','..yyy..','...y...','...w...'],
-    z:['gggg','..g.','.g..','gggg'],
-    bot:['....y....','....i....','.iiiiiii.','igggggggi','igiiiiigi','igimimigi','igiiiiigi','.igggggi.','..ii.ii..'],
-    pad:['.ggg..ggg.','giiiggiipg','gwiigiiyig','giiiggiigg','ggg....ggg','gg......gg'],
-    spark:['.g.','gwg','.g.']
-  };
-  const palette = {p:pink,r:'#df596e',w:white,g:mint,i:ink,y:gold,m:'#51d4e9'};
+  // Return local coordinates and reflectance for one sample of the portrait.
+  function face(y,a,blink=0){
+    const [r,f,b]=profile(y),c=cos(a),x=r*sin(a),w=abs(x);
+    let z=(b+f)/2+(f-b)*.5*(c<0?c:pow(c,.81)),tone=.87;
+    const side=smooth(.04,.56,c);
+    if(side>0){
+      const eye=w-14,ey=y-53.7+eye*.115;
+      const lip=y-80.45-.8*g(w,2.2)+.64*g(w-4,2.8);
+      const eyeLine=ey+1.5*g(eye,5.5)-1.6*blink;
+      const brow=y-46.4+eye*.24-1.4*g(eye-8,4);
+      const nose=6.05*gaussian(w,y-67,6.2,6.3)+
+        4.9*gaussian(w,y-60,5.2,12)+3.0*gaussian(w-5.4,y-68.6,3.1,3.8)-
+        1.15*gaussian(w-4.3,y-70.25,2.2,1.1);
+      const orbit=-3.15*gaussian(eye,ey,10,6)+1.4*gaussian(eye,ey+7,11,3.1)+
+        2.05*gaussian(eye,ey,6,2.9)-1.65*gaussian(eye,eyeLine,7,1.05);
+      const mouth=1.6*gaussian(w,lip+1.65,10,2.3)+1.8*gaussian(w,lip-2.25,9,2.2)-
+        1.42*gaussian(w,lip,11,.85)-1.25*gaussian(w,y-86.4,8,2);
+      z+=side*(nose+orbit+mouth+2.4*gaussian(w-18,y-64,11,7)+
+        1.05*gaussian(w,y-94,10,4)-.92*gaussian(w,y-75,1.6,4));
+      tone*=1-side*(.95*gaussian(eye,brow,9.5,2.2)+.89*gaussian(eye,eyeLine,8.5,1.45)+
+        .43*gaussian(eye,ey,2.5,2.3)*(1-blink)+.63*gaussian(w,lip,11,.93)+
+        .71*gaussian(w-4.5,y-70,2.75,1.21));
+      tone+=side*(1-blink)*(.64*gaussian(eye-2.9,ey+.15,2,1.25)+.95*gaussian(eye+.57,ey+.2,.69,.61));
+    }
+    const fringe=22+5*pow(sin(2.4*a-.54),2)+1.45*sin(a*19)+2.2*sin(a*7)+6*g(a+.6,.3)
+      +smooth(.69,1.32,abs(a))*27+smooth(1.55,2.25,abs(a))*21;
+    const hair=1-smooth(fringe-.7,fringe+.7,y);
+    const flow=19*a+y*.35+3*sin(a*3+.13*y);
+    const texture=.7*sin(flow)+.38*sin(flow*2.4)+.31*cos(5*a+y*.17);
+    let yy=y;
+    if(hair){
+      const volume=hair*(2.6+texture*.95+2.75*g(y-12,12)+1.7*g(a+.6,.5)+2.8*g(a-.35,.9)*g(y-15,13));
+      z+=volume*cos(a);yy-=hair*(6+.8*sin(2*a+.6)+texture*1.27)*clamp((42-y)/36);
+      tone*=1-hair*(.60-.19*sin(flow));
+      return [x+volume*sin(a)*clamp(y/4),yy,z,tone];
+    }
+    return [x,yy,z,tone];
+  }
+  const neckSections=[
+    [67,19,11,-25],[85,21,15,-25],[103,20.8,19,-20],[111,23,18,-23],
+    [116,29,21,-26],[124,50,26,-30],[134,77,32,-37],[153,93,38,-39]
+  ];
+  function shoulders(y,a){
+    const [w,front,back]=profile(y,neckSections),c=cos(a),x=w*sin(a);
+    const collar=99+14*max(c,0)-3*abs(sin(a));
+    const cloth=smooth(collar-.75,collar+.75,y);
+    const fold=g(y-collar-2,1.85)+.36*g(y-collar-5,1.6);
+    const z=(front+back)*.5+(front-back)*.5*c+(fold*2+.85*sin(a*22+.1*y)*cloth)*c;
+    const fade=smooth(84,96,y)*(1-smooth(118,152,y))*(1-smooth(45,90,abs(x)));
+    return [x,y,z,fade*(.57+.43*fold-.13*cloth)];
+  }
+  function ear(y,a) {
+    const l=(y-60)/11,r=sqrt(max(0,1-l*l));
+    const z=sin(a)*6*r-4+l*2;
+    const x=-30.4-r*(3.2+1.7*cos(a))+.9*cos(l*5);
+    return [x,y,z,.54+.25*cos(3*a)];
+  }
 
-  // Keep the face, jacket, trousers and shoes recognizable at a one-pixel scale.
-  // Head and torso move independently. The elbows and knees use two-bone joints.
-  function renderer(canvas, image) {
+  function cloud(){
+    let seed=7769;
+    const random=()=>((seed=Math.imul(1664525,seed)+1013904223>>>0)/4294967296);
+    const points=[];
+    function sample(field,y,a){
+      const [x,h,z,color]=field(y,a);
+      if(color<.03)return;
+      const A=field(y+.11,a),B=field(y,a+.0025);
+      const ax=A[0]-x,ay=A[1]-h,az=A[2]-z,bx=B[0]-x,by=B[1]-h,bz=B[2]-z;
+      const nx=by*az-bz*ay,ny=bz*ax-bx*az,nz=bx*ay-by*ax;
+      const norm=hypot(nx,ny,nz)||1;
+      const close=field===face && abs(y-54)<6 && abs(x)<25 && cos(a)>.5;
+      const alt=close?field(y,a,1):null;
+      const scatter=field===shoulders?smooth(114,150,h)*11:smooth(-4,-36,z)*2.8+smooth(35,3,h)*1.45;
+      points.push([x+(random()-.5)*scatter,h+(random()-.5)*scatter,z,
+        nx/norm,ny/norm,nz/norm,color*(.73+random()*.49),random(),alt?alt[2]-z:0,
+        alt?alt[3]-color:0,field===shoulders]);
+    }
+    for(let y=.2;y<99.95;y+=1.02){
+      const step=.86/max(3,profile(y)[0]);
+      for(let a=-2.81+step*(random()-.5);a<1.69;a+=step)
+        sample(face,y+.22*(random()-.5),a+.0012*(random()-.5));
+    }
+    for(let y=49.5;y<70.5;y+=1.05)for(let a=-1.5;a<1.5;a+=.21)sample(ear,y,a);
+    for(let y=75;y<151;y+=1.19){
+      const step=1.14/profile(y,neckSections)[0];
+      for(let a=-2.75+step*random();a<1.6;a+=step)sample(shoulders,y,a);
+    }
+    return points;
+  }
+  function portrait(canvas) {
     const ctx=canvas.getContext('2d');
-    const sheet=document.createElement('canvas');
-    sheet.width=sheet.height=64;
-    const src=sheet.getContext('2d');
-    src.imageSmoothingEnabled=false;
-    src.drawImage(image,0,0,64,64);
-    ctx.imageSmoothingEnabled=false;
-    // Leave room above and beside Li for a leap, a raised arm and the little bot.
-    ctx.setTransform(3,0,0,3,96,78);
-    const snap=x=>round(x*3)/3;
-    function rect(c,x,y,w=1,h=1){
-      ctx.fillStyle=c;ctx.fillRect(snap(x),snap(y),w,h);
-    }
-    function tile(name,x,y,s=1,alpha=1){
-      const rows=floats[name];
-      ctx.save();ctx.globalAlpha*=clamp(alpha,0,1);
-      const left=x-rows[0].length*s/2,top=y-rows.length*s/2;
-      rows.forEach((row,j)=>{for(let i=0;i<row.length;i++){
-        if(row[i]!=='.')rect(palette[row[i]],left+i*s,top+j*s,s,s);
-      }});
-      ctx.restore();
-    }
-    function piece(x,y,w,h,dx=x,dy=y){
-      ctx.drawImage(sheet,x,y,w,h,snap(dx),snap(dy),w,h);
-    }
-    function line(color,x,y,x1,y1,w) {
-      const dx=x1-x,dy=y1-y,n=max(1,Math.ceil(max(abs(dx),abs(dy))));
-      for(let i=0;i<=n;i++) rect(color,x+i*dx/n-w/2,y+i*dy/n-w/2,w,w);
-    }
-    function joint(x,y,tx,ty,length,bend){
-      const angle=atan2(ty-y,tx-x)+bend*acos(clamp(hypot(tx-x,ty-y)/(2*length),0,1));
-      return [x+length*cos(angle),y+length*sin(angle)];
-    }
-    function leg(side,hipX,hipY,x,y){
-      const [kx,ky]=joint(hipX,hipY,x,y,5.5,-side);
-      for(const [c,w] of [[ink,6],['#3b3c48',4.5]]){
-        line(c,hipX,hipY,kx,ky,w);line(c,kx,ky,x,y,w);
-      }
-      line('#4c4a57',hipX+side,hipY,kx+side,ky,1);
-      piece(side<0?25:32,54,7,5,x-3.5,y);
-    }
-    function arm(side,shoulderX,shoulderY,x,y,open){
-      const up=y<shoulderY;
-      const [ex,ey]=joint(shoulderX,shoulderY,x,y,5.7,up?side:-side);
-      for(const [c,w] of [[ink,5.8],['#737f71',4.1]]){
-        line(c,shoulderX,shoulderY,ex,ey,w);
-        line(c,ex,ey,x,y,w);
-      }
-      line('#a2a696',shoulderX+side,shoulderY,ex+side,ey,1.35);
-      line('#929888',ex+side,ey,x+side,y,1.2);
-      const theta=atan2(y-ey,x-ex)-PI/2;
-      ctx.save();ctx.translate(snap(x),snap(y));ctx.rotate(theta);
-      rect(ink,-2.5,-1,5,4.8);rect('#41414c',-2.5,-1,5,1.4);
-      rect(shade,-1.75,.5,3.5,2.7);rect(skin,-1,.7,2.4,2);
-      if(open){
-        rect(shade,side<0?-2.6:1.4,1.4,1.3,1.4);
-        for(let i=0;i<3;i++) rect(skin,i*1.2-1.7,2,1,i===1?2.8:2.2);
-      }
-      ctx.restore();
-    }
-    function head(cx,cy,tilt,gx,gy,expression,blink,speak){
-      ctx.save();ctx.translate(snap(cx),snap(cy));ctx.rotate(tilt);ctx.translate(-32,-24);
-      piece(20,5,24,20);piece(28,25,8,1);
-      // Replace the original neutral features with a tiny animated expression.
-      rect(shade,29,23,6,2);rect(skin,30,23,4,2);
-      for(const x of [28,34]){
-        rect(shade,x,18,2,3);rect(skin,x,18,2,2);
-        if(expression==='happy'){
-          rect(ink,x,19,2,1);rect(ink,x-.55,20,.75,.75);rect(ink,x+1.8,20,.75,.75);
-        }else if(blink){
-          rect('#673f3a',x,20,2,1);
-        }else{
-          const ix=x+.25+gx*.8,iy=18.8+gy*.7;
-          rect('#fff2da',x-.2,19,2.5,2);
-          rect(ink,ix,iy,1.6,2.3);rect(white,ix,iy,.67,.68);
-        }
-        if(expression==='blush'||expression==='happy')rect('#ef947d',x+(x===28?-1.3:1.3),21.4,2.2,.85);
-      }
-      if(speak || expression==='wow'){
-        rect('#804237',31,22.5,2,2);rect('#ff988a',31.35,23.8,1.3,.68);
-      }else if(expression==='sleep'){
-        rect('#a46559',31,23,2,.7);
-      }else{
-        rect('#a25d50',30,22.8,4,1);rect('#a25d50',31,23.8,2,.5);
-        if(expression==='happy')rect(white,30.4,22.6,3.2,.8);
-      }
-      ctx.restore();
-    }
-    function laptop(cx,cy,beat){
-      const x=cx-9,y=cy+5;
-      rect('#131d26',x,y,18,10);rect('#617377',x+1,y+1,16,8);
-      rect('#324249',x+1,y+2,16,7);
-      rect(mint,x+6,y+3,1,1);rect(mint,x+7,y+4,1,1);rect(mint,x+6,y+5,1,1);
-      rect(mint,x+9,y+5,3,1);rect('#a4b7b5',x-1,y+9,20,1);
-      rect(beat?mint:'#629080',x+16,y+9,1,1);
-    }
-    function dust(p,side){
-      if(p<0||p>1)return;
-      for(let j=0;j<4;j++){
-        const k=1+j*.26;
-        rect(j%2?mint:gold,32+side*(5+k*p*10),58-sin(PI*p)*(j+1),1.7*(1-p),1.5*(1-p));
+    if(!ctx)return null;
+    const dots=cloud();
+    const colors=Array.from({length:128},(_,i)=>{
+      const n=i/127;
+      return 'rgb('+Math.round(9+223*n**1.35)+','+Math.round(13+235*n)+','+Math.round(14+230*n**1.07)+')';
+    });
+    function paint(yaw,pitch,breathe,blink,focus) {
+      const cy=cos(yaw),sy=sin(yaw),cp=cos(pitch),sp=sin(pitch);
+      const scale=canvas.height/170;
+      ctx.clearRect(0,0,canvas.width,canvas.height);
+      for(let i=0;i<dots.length;i++){
+        const [x,y,z,nx,ny,nz,shade,noise,eyeDepth,eyeColor,body]=dots[i];
+        const cosY=body?1:cy,sinY=body?0:sy;
+        const front=-nx*sinY+nz*cosY;
+        if(front<.015)continue;
+        const light=nx*cosY+nz*sinY;
+        const px=x*cosY+(z+blink*eyeDepth)*sinY;
+        const dz=-x*sinY+z*cosY;
+        const py=body?y-breathe*1.2:54+(y-54)*cp+(dz-4)*sp-.45*breathe;
+        const rim=pow(1-front,2.9);
+        const key=max(0,light*.64-ny*.61+front*.33);
+        let amount=(.20+.80*key+.46*rim)*(shade+eyeColor*blink)+.38*rim;
+        if(body)amount*=smooth(77,108,y)*(1-smooth(117,152,y));
+        if(focus>0)amount*=1+.115*focus;
+        if(amount<.055)continue;
+        const size=scale*(.38+.28*amount+.16*noise);
+        const offset=body?0:sy*2.5;
+        ctx.fillStyle=colors[min(127,Math.floor(amount*121))];
+        ctx.fillRect(canvas.width*.5+scale*(px-offset)-size*.5,scale*(py+12)-size*.5,size,size);
       }
     }
-    return function render(t,pose,p,lookX,lookY,blink,drag,still){
-      ctx.clearRect(-32,-26,128,96);
-      const pulse=sin(PI*p), beat=sin(t*14)>0;
-      const bob=sin(t*2.5)*.55, rock=sin(t*1.64);
-      let hipX=32,hipY=43,lean=rock*.35,lift=0,dip=0,tilt=lookX*.064;
-      let mood='smile',voice=false,gx=lookX,gy=lookY;
-      let hL=[-3,10.5],hR=[3,10.5],open=false,spread=0,stepL=0,stepR=0;
-      let airborne=0;
-      const isJump=pose==='jump';
-      if(isJump){
-        const u=clamp((p-.16)/.58,0,1);
-        airborne=4*u*(1-u);
-        lift=airborne*17;
-        dip=p<.16?3*sin(PI*p/.16):p>.74?2.8*sin((p-.74)/.26*PI):0;
-        const s=airborne**.45;
-        hL=[-3-5*s,10.5-18*s];hR=[3+5*s,10.5-18*s];
-        spread=s*3.5;stepL=2.6*s;stepR=1.5*s;mood='happy';open=true;
-      }else if(pose==='dance'){
-        const phase=p*4*tau, swing=sin(phase),weight=min(1,6*p,6*(1-p));
-        const s=weight*swing;
-        hipX+=s*4;dip=weight*(1.4+1.35*cos(phase*2));
-        lean=s*2.1;tilt=s*.19;stepL=max(0,s)*4;stepR=max(0,-s)*4;spread=weight*1.3;
-        hL=[-7+3*cos(phase),1-9*s];hR=[7+3*cos(phase),1+9*s];
-        mood='happy';open=true;
-      }else if(pose==='wave'||pose==='five'){
-        const high=pose==='five',wave=sin(p*tau*3.1);
-        const w=still?1:min(1,p*8,(1-p)*7);
-        hR=[3+(high?2:3+2.5*wave)*w,10.5-(high?20:17.7)*w];
-        lean=-1.6*w;tilt=-.10*w;open=true;mood=high?'happy':'blush';
-        if(high){hipY-=1.4*pulse;stepR=pulse*2;}
-      }else if(pose==='heart'){
-        mood='happy';tilt=-.13*pulse;dip=1.4*pulse;hL=[4,4];hR=[-4,4];
-      }else if(pose==='robot'){
-        gx=1;gy=-.8;tilt=-.04;hR=[10,1];open=true;
-      }else if(pose==='nap'||pose==='sleep'){
-        blink=true;mood='sleep';dip=1;gy=1;lean=-1.3;tilt=-.24;
-        hL=[2.6,6];hR=[-3.5,6];
-      }else if(pose==='grab'||pose==='landing'){
-        const s=pose==='grab'?1:Math.exp(-5*p)*cos(10*p);
-        hipX+=drag.x*s;lift=-drag.y*s;lean=1.4*s;tilt=clamp(drag.x*.013,-.30,.30)*s;
-        hL=[-3-6*abs(s),10-12*abs(s)];hR=[3+6*abs(s),10-12*abs(s)];
-        mood='wow';spread=abs(s)*3;
-        if(pose==='landing')dip=2.2*sin(PI*clamp((p-.15)/.22,0,1));
-      }else if(pose==='thinking'){
-        gx=.8;gy=-1;tilt=-.09;hR=[-2,-4];hL=[1,9];
-      }else if(pose==='typing'||pose==='game'){
-        gx=0;gy=1;tilt=sin(t*4)*.04;dip=1;
-        hL=[1.8,beat?5:6];hR=[-1.8,beat?6:5];mood=pose==='game'?'blush':'smile';
-      }else if(pose==='cheer'){
-        hL=[-6,-7];hR=[6,-7];open=true;mood='happy';dip=1.2+1.2*cos(4*PI*p);
-      }else if(pose==='nod'){
-        tilt=.09*pulse;dip=1.2*pulse;voice=p<.52&&beat;
-      }else if(pose==='peek'){
-        lean=gx*1.25;tilt=gx*.15;mood='blush';
-      }
-      const shoulderX=hipX+lean, shoulderY=hipY-12.5+bob;
-      const headY=shoulderY-6+gy*.95+(pose==='nod'?1.6*pulse:0);
-      const headX=shoulderX+gx*1.55;
-      // Ease into poses and lower the arms before the next idle frame.
-      if(!still && ['dance','five','heart','robot','game','cheer'].includes(pose)){
-        const u=clamp(min(p,1-p)*11,0,1);
-        const weight=u*u*(3-2*u);
-        hL=[-3+(hL[0]+3)*weight,10.5+(hL[1]-10.5)*weight];
-        hR=[3+(hR[0]-3)*weight,10.5+(hR[1]-10.5)*weight];
-        tilt*=weight;lean*=weight;dip*=weight;
-      }
-      // A soft shadow stays on the ground. All other layers use the moving root.
-      ctx.save();ctx.fillStyle='#7eecbc';ctx.globalAlpha=max(.07,.22-lift*.008);
-      ctx.beginPath();ctx.ellipse(32,59,max(4,11-lift*.3),1.15,0,0,tau);ctx.fill();ctx.restore();
-      for(const side of [-1,1]){
-        if(isJump)dust((p-.74)/.26,side);
-        if(pose==='landing')dust((p-.15)/.55,side);
-      }
-      ctx.save();ctx.translate(0,-snap(lift));
-      for(const side of [-1,1]){
-        leg(side,hipX+side*3.1,hipY+dip,32+side*(3.65+spread)+(pose==='grab'||pose==='landing'?hipX-32:0),
-          54-(side<0?stepL:stepR));
-      }
-      ctx.translate(0,snap(dip));
-      // The coat overlaps the legs. Move only the collar when breathing.
-      rect('#2d303b',hipX-6,40,12,5);
-      piece(25,34,13,10,hipX-7,34);
-      piece(25,26,13,10,shoulderX-7,shoulderY-4.5);
-      rect('#2d303b',shoulderX-4,24+bob,8,4);
-      rect('#bd7837',shoulderX-1.5,27+bob,3,.9);
-      head(headX,headY,tilt,gx,gy,mood,blink,voice);
-      arm(-1,shoulderX-6,shoulderY,shoulderX-6+hL[0],shoulderY+hL[1],open&&hL[1]<6);
-      arm(1,shoulderX+6,shoulderY,shoulderX+6+hR[0],shoulderY+hR[1],open);
-      if(pose==='typing')laptop(shoulderX,shoulderY,beat);
-      if(pose==='game')tile('pad',shoulderX,shoulderY+7,1.05);
-      if(pose==='heart'){
-        tile('heart',shoulderX,shoulderY+4,(.92+.12*sin(p*4*PI))*min(1,p*9,(1-p)*9));
-        for(let j=0;j<3;j++){
-          const u=clamp((p-j*.12)/.72,0,1);
-          tile('heart',32+(j===0?-1:1)*(13+sin(u*PI)*4+j*1.5),28-u*29+j*4,.52+.22*sin(u*PI),min(u*8,1,(1-u)*4));
-        }
-      }
-      if(pose==='robot'){
-        const rise=still?1:min(1,p*5,(1-p)*5);
-        const x=shoulderX+18+3*sin(p*PI),y=shoulderY-4-14*rise+1.3*sin(5*p*PI);
-        tile('bot',x,y,1.13,rise);
-        rect(mint,x-1,y+5.8,2,beat?2:1);
-        if(rise>.8)tile('spark',x+7,y-5,1);
-      }
-      if(pose==='sleep'||pose==='nap'||pose==='thinking'){
-        for(let i=0;i<3;i++){
-          if(pose==='thinking')rect(mint,46+i*4,13-max(0,sin(t*5-i))*2,2.25,2.25);
-          else tile('z',45+4*i,14-i*5+sin(t*2+i),.7+i*.16,.75+.25*sin(t*2-i));
-        }
-      }
-      if(pose==='dance'){
-        for(let i=0;i<4;i++){
-          const u=(p*2+i*.25)%1;
-          tile('note',32+(i%2?1:-1)*(20+u*8),33-32*u,.74+.34*u,sin(PI*u));
-        }
-      }
-      if(pose==='wave'||pose==='five'){
-        if(pose==='five')tile('star',shoulderX+13,shoulderY-15,1.3,pulse);
-        for(let i=0;i<3;i++){
-          const a=-.80+i*.60;
-          line(mint,48+cos(a)*4,20+sin(a)*5,48+cos(a)*(6+pulse),20+sin(a)*(7+pulse),.95);
-        }
-      }
-      if(isJump||pose==='cheer'||pose==='game'){
-        for(let i=0;i<4;i++)
-          tile(i<2?'star':'spark',32+(i%2?1:-1)*(16+5*pulse),i<2?13-6*p:33-13*p,.6+.3*pulse,pulse);
-      }
-      ctx.restore();
-    };
+    return paint;
   }
-
-  function create({stage,scene,question,motion}) {
-    const button=scene.querySelector('#meet-li');
-    const canvas=button.querySelector('canvas');
-    const hint=button.querySelector('.li-hint');
-    const feedback=scene.querySelector('.li-feedback');
-    const image=new Image();
-    const cycle=['heart','jump','five','dance','robot','wave'];
-    let render, raf=0, lastTick=0, lastInput=0, lastActive=performance.now();
-    let gx=0,gy=0,aimX=0,aimY=0,over=false,press=null,drag={x:0,y:0};
-    let effect='', started=0, until=0, taps=0, blinkAt=lastActive+2020;
-    let visible=true;
-    const blocked=()=>stage.dataset.tracking==='true' || !!scene.querySelector('.is-flipping');
-    function schedule(){
-      if(!raf&&render&&visible&&!document.hidden&&!blocked()&&!motion.matches)raf=requestAnimationFrame(draw);
+  function create({stage,scene,question,motion}){
+    const canvas=scene.querySelector('canvas');
+    const paint=portrait(canvas);
+    if(!paint)return;
+    const home=1.12;
+    let yaw=home,pitch=0,focus=0,aimX=0,aimY=0;
+    let pointerTime=-Infinity,replyTime=-Infinity,inputTime=-Infinity;
+    let visible=true,frame=0,lastFrame=0,nextBlink=performance.now()+3200;
+    const blocked=()=>stage.dataset.tracking==='true'||scene.classList.contains('show-flip');
+    function request(){
+      if(!frame&&visible&&!document.hidden&&!motion.matches&&!blocked())
+        frame=requestAnimationFrame(draw);
     }
     function draw(now){
-      raf=0;
-      if(!visible||document.hidden||!render||blocked()||motion.matches)return;
-      const delta=now-lastTick;
-      if(delta<(effect||press||over||now-lastInput<1000?1000/40:1000/24)){schedule();return;}
-      lastTick=now;
-      if(effect && now>=until)clearEffect();
-      const typing=question.value.length>0&&now-lastInput<1400;
-      const pending=stage.dataset.pending==='true';
-      const idle=now-lastActive;
-      const pose=effect || (pending?'thinking':typing?'typing':over?'peek':idle>37000?'sleep':'idle');
-      const p=effect?clamp((now-started)/(until-started),0,1):0;
-      const blend=1-Math.exp(-delta/105);
-      let tx=aimX,ty=aimY;
-      if(idle>3600&&!over){
-        tx=.5*sin(now/1780);ty=.17*cos(now/1520);
-      }
-      gx+=blend*(tx-gx);gy+=blend*(ty-gy);
-      if(now-blinkAt>140)blinkAt=now+2400+Math.random()*3000;
-      render(now/1000,pose,p,gx,gy,now>=blinkAt,drag,false);
-      schedule();
+      frame=0;
+      if(motion.matches||document.hidden||!visible||blocked())return;
+      const elapsed=now-lastFrame;
+      const following=now-pointerTime<1700;
+      const reading=stage.dataset.pending==='true'||now-inputTime<1200;
+      const answering=now-replyTime<820;
+      const nearBlink=now>nextBlink-120;
+      const animated=following||reading||answering||nearBlink;
+      if(elapsed<(animated?38:95)){request();return;}
+      const blend=1-exp(-min(elapsed,100)/195);
+      lastFrame=now;
+      const pulse=answering?sin(PI*(now-replyTime)/820):0;
+      const facing=home+(following?aimX*.20:0)-(reading ? .092:0);
+      const look=(following?aimY*.065:0)+(reading ? .079:0)+pulse*.09;
+      yaw+=(facing-yaw)*blend; pitch+=(look-pitch)*blend;
+      focus+=((reading ? .55:0)+pulse*.35-focus)*blend;
+      const blink=max(0,1-abs(now-nextBlink)/123);
+      if(now>nextBlink+145)nextBlink=now+3600+Math.random()*2900;
+      paint(yaw,pitch,sin(now*.00138)*.8,blink,focus);
+      request();
     }
-    function clearEffect(){
-      effect='';delete stage.dataset.emote;
-      feedback.textContent='';
-    }
-    function still(){
-      if(render)render(0,effect||'idle',.47,0,0,false,drag,true);
-    }
-    function dismiss(){
-      hint.hidden=true;
-    }
-    function play(key,announce=true,zh=false){
-      if(!Object.hasOwn(actions,key)||blocked())return;
-      lastActive=started=performance.now();lastInput=0;
-      until=started+actions[key][0];effect=key;stage.dataset.emote=key;
-      if(announce){
-        dismiss();feedback.textContent=actions[key][zh?2:1];
-      }
-      if(motion.matches){
-        still();
-        setTimeout(()=>{if(performance.now()>=until){clearEffect();still();}},actions[key][0]+40);
-      }else schedule();
-    }
-    function respond(topic,message){
-      if(blocked()||press)return;
-      const q=message.toLowerCase().trim();
-      if(/^(?:thank(?:s| you)|ty\b|you rock|awesome|i love you|谢谢|太棒|厉害)/.test(q))play('heart',false);
-      else if(/^(?:hi|hello|hey|howdy|你好|嗨)(?:\W|$)/.test(q))play('wave',false);
-      else if(['games','hero','traversal','siege','pather','kapok','spring'].includes(topic))play('game',false);
-      else if(['engineering','deployment','automate','copilot','poc'].includes(topic))play('robot',false);
-      else if(['education','impact','career','transition'].includes(topic))play('cheer',false);
-      else play('nod',false);
+    function refresh(){
+      cancelAnimationFrame(frame);frame=0;
+      if(motion.matches)paint(home,0,0,0,0);
+      else request();
     }
     function reset(){
-      if(press&&button.hasPointerCapture(press.id))button.releasePointerCapture(press.id);
-      press=null;over=false;lastInput=0;lastActive=performance.now();
-      aimX=aimY=gx=gy=0;clearEffect();dismiss();
-      if(motion.matches)still();else schedule();
+      replyTime=inputTime=pointerTime=-Infinity;
+      refresh();
     }
-    function onPref(){
-      cancelAnimationFrame(raf);raf=0;reset();
+    // A small turn toward the visitor, with no cursor capture or page tracking.
+    function follow(e){
+      if(motion.matches||blocked()||!visible)return;
+      const box=scene.getBoundingClientRect();
+      const dx=e.clientX-box.left-box.width/2,dy=e.clientY-box.top-box.height*.42;
+      if(abs(dx)>420||abs(dy)>380)return;
+      aimX=clamp(dx/180,-1,1);aimY=clamp(dy/170,-1,1);
+      pointerTime=performance.now();request();
     }
-    function wake(){
-      lastActive=performance.now();schedule();
-    }
-    function lookAt(e){
-      if(motion.matches||blocked()||e.isPrimary===false)return;
-      if(press&&e.pointerId===press.id){
-        const dx=e.clientX-press.x,dy=e.clientY-press.y;
-        if(press.moved||hypot(dx,dy)>6){
-          if(!press.moved){
-            press.moved=true;dismiss();clearEffect();effect='grab';stage.dataset.emote=effect;
-            started=performance.now();until=Infinity;
-          }
-          drag={x:clamp(dx*press.scale,-25,25),y:clamp(dy*press.scale,-15,2)};
-        }
-      }
-      if(e.pointerType!=='touch'){
-        const box=button.getBoundingClientRect();
-        aimX=clamp((e.clientX-box.left-box.width/2)/max(48,box.width*.8),-1,1);
-        aimY=clamp((e.clientY-box.top-box.height*.28)/max(55,box.height*.9),-1,1);
-      }
-      wake();
-    }
-    let skipClick=false;
-    function release(e){
-      if(!press||e.pointerId!==press.id)return;
-      const wasDragging=press.moved;press=null;
-      if(wasDragging){
-        skipClick=true;play('landing',false);
-        setTimeout(()=>{skipClick=false;},300);
-      }
-    }
-    button.addEventListener('pointerdown',e=>{
-      if(e.button!==0||!e.isPrimary||motion.matches||blocked())return;
-      skipClick=false;
-      press={id:e.pointerId,x:e.clientX,y:e.clientY,moved:false,scale:64/scene.getBoundingClientRect().width};
-      button.setPointerCapture(e.pointerId);
-    });
-    for(const type of ['pointerup','pointercancel','lostpointercapture'])button.addEventListener(type,release);
-    button.addEventListener('click',e=>{
-      if(skipClick&&e.detail>0){skipClick=false;return;}
-      play(cycle[taps++%cycle.length]);
-    });
-    button.addEventListener('pointerenter',()=>{over=true;wake();});
-    button.addEventListener('pointerleave',()=>{over=false;wake();});
-    button.addEventListener('focus',wake);
-    document.addEventListener('pointermove',lookAt,{passive:true});
-    document.addEventListener('visibilitychange',()=>{
-      if(document.hidden){cancelAnimationFrame(raf);raf=0;}
-      else reset();
-    });
-    question.addEventListener('input',()=>{
-      if(motion.matches||blocked())return;
-      dismiss();wake();lastInput=lastActive;
-      if(!press)clearEffect();
-    });
-    question.addEventListener('focus',()=>{
-      if(!motion.matches){aimX=0;aimY=1;wake();}
-    });
-    motion.addEventListener?.('change',onPref);
-    new IntersectionObserver(([entry])=>{
-      visible=entry.isIntersecting;if(visible)schedule();
+    document.addEventListener('pointermove',follow,{passive:true});
+    document.addEventListener('pointerdown',follow,{passive:true});
+    question.addEventListener('input',()=>{inputTime=performance.now();request();});
+    if(motion.addEventListener)motion.addEventListener('change',reset);
+    else motion.addListener(reset);
+    document.addEventListener('visibilitychange',reset);
+    if(window.IntersectionObserver)new IntersectionObserver(([entry])=>{
+      visible=entry.isIntersecting;refresh();
     }).observe(scene);
-    new MutationObserver(()=>{
-      if(blocked()){reset();return;}
-      if(stage.dataset.pending==='true'){reset();return;}
-      schedule();
-    }).observe(stage,{attributes:true,attributeFilter:['data-tracking','data-pending','data-pose']});
-    // A backflip hands the stage to the original avatar. Resume on animation end.
-    new MutationObserver(schedule).observe(scene.querySelector('.avatar-flip'),{attributes:true,attributeFilter:['class']});
-    image.onload=()=>{
-      render=renderer(canvas,image);still();button.hidden=false;scene.classList.add('li-live');
-      if(!motion.matches&&!blocked()&&!stage.dataset.pending&&!question.value)play('wave',false);
-      schedule();
-    };
-    image.src=document.querySelector('#li-frame').getAttribute('href');
-    return {play,respond,reset};
+    const watch=new MutationObserver(refresh);
+    watch.observe(stage,{attributes:true,attributeFilter:['data-tracking']});
+    watch.observe(scene,{attributes:true,attributeFilter:['class']});
+    paint(home,0,0,0,0);canvas.hidden=false;
+    scene.classList.add('portrait-ready');
+    request();
+    return {reset,respond(){replyTime=performance.now();request();}};
   }
-  return {create,command};
+  return {create};
 })();
