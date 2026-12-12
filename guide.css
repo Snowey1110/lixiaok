@@ -122,6 +122,34 @@ main {display:grid;align-items:center;min-width:0;width:min(var(--max),calc(100%
  .foot {margin-bottom:8px}
 }
 @media(max-height:465px) {
- .stage[data-started=true]:not([data-tracking=true]):not([data-pose=think]) {display:none}
+ .stage[data-started=true]:not([data-tracking=true]):not([data-pose=think]):not([data-emote]) {display:none}
  .transcript {max-height:50svh}
 }
+
+/* Interactions stay inside the existing scene, including the compact chat header. */
+.li-live > .avatar-motion:not(:has(.is-flipping)) {visibility:hidden}
+.li-live:has(.is-flipping) #meet-li, [data-tracking=true] #meet-li {display:none}
+#meet-li {
+  position:absolute;inset:0 15%;width:70%;height:100%;padding:0;border:0;
+  border-radius:35%;cursor:grab;user-select:none;touch-action:none;
+  -webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;
+}
+#meet-li:active {cursor:grabbing}
+#meet-li canvas {
+  position:absolute;width:285.7143%;height:150%;left:-92.85715%;top:-40.625%;
+  pointer-events:none;image-rendering:pixelated;
+}
+.li-hint {
+  position:absolute;left:97%;top:15%;white-space:nowrap;display:flex;align-items:center;
+  padding:6px 11px;gap:7px;background:#11211d;color:#b6ffdd;letter-spacing:.01em;
+  border:1px solid #325345;border-radius:13px 13px 13px 3px;
+  font:550 12px/1.4 system-ui,sans-serif;animation:li-float 3.7s ease-in-out infinite;
+}
+.li-hint svg {width:12px;height:12px;color:var(--green)}
+@media (hover:hover) {
+ #meet-li:hover .li-hint,#meet-li:focus-visible .li-hint {background:#1b352c;color:#fff}
+}
+[data-started=true] .li-hint,[data-pending=true] .li-hint {display:none}
+@keyframes li-float {0%,100% {translate:0 0} 50% {translate:0 -4px}}
+@media(max-width:380px){.li-hint {left:92%;top:6%;padding:5px 8px;gap:5px}}
+@media(prefers-reduced-motion:reduce){#meet-li,#meet-li:active {cursor:pointer}}
