@@ -17,12 +17,29 @@
  */
 window.TIMELINE_EXPERIENCES = [
   {
+    id: "visionnav-applied-ai",
+    type: "work",
+    status: "complete",
+    title: "VisionNav Robotics",
+    role: "Applied AI Engineer",
+    dateLabel: "Nov 2026 – Present",
+    sortKey: "2026-11-01",
+    summary: "Building tools for the field and after-sales teams I worked with while commissioning robots.",
+    highlights: [
+      "AGV Copilot finds answers in project documents and shows engineers where to check the source.",
+      "Parts Quotation Desk turns a parts request into an editable quote with stock checks and shipping estimates."
+    ],
+    tags: ["Applied AI", "Robotics", "Automation"],
+    links: [{ label: "Explore demos", url: "../ai/#projects", kind: "other" }],
+    pinFirst: true
+  },
+  {
     id: "visionnav-robotics",
     type: "work",
     status: "complete",
     title: "VisionNav Robotics",
     role: "Project Engineer",
-    dateLabel: "Apr 2026 – Present",
+    dateLabel: "Apr 2026 – Oct 2026",
     sortKey: "2026-04-26",
     summary:
       "Field deployment and reliability for warehouse AMRs: install, test, and resolve hardware, software, and process issues on site.",
@@ -32,8 +49,7 @@ window.TIMELINE_EXPERIENCES = [
     ],
     tags: ["Robotic", "Engineering", "SLAM"],
     badge: "",
-    topRightLabel: "Full Time",
-    pinFirst: true
+    topRightLabel: "Full Time"
   },
   {
     id: "infinity-from-marvin",

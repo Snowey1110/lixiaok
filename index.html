@@ -2,21 +2,14 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#000000">
+<meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+<meta name="theme-color" content="#070909">
 <meta name="description" content="Ask about Lixiao Kuang's work in applied AI, robotics field engineering, and game development.">
 <link rel="canonical" href="https://lixiaok.com/">
-<title>Lixiao - AI | Lixiao Kuang</title>
+<title>Ask about Li | Lixiao Kuang · Applied AI Engineer</title>
+<link rel="stylesheet" href="guide.css">
 <style>
-:root{color-scheme:dark;--ink:#f5f5f5;--muted:#a3a3a3;--line:#2b2b2b;--green:#e9e9e9;--max:760px}
-*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;min-height:100svh;display:grid;grid-template-rows:auto minmax(0,1fr) auto;color:var(--ink);background:#000;font:16px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,textarea{font:inherit}a{color:inherit}button{cursor:pointer}button:disabled{cursor:not-allowed;opacity:.5}:focus-visible{outline:2px solid var(--green);outline-offset:4px}
-.site-nav{width:min(1300px,calc(100% - 44px));min-height:68px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{font-size:1rem;letter-spacing:-.02em;font-weight:650;text-decoration:none}.contact{color:var(--green);border:1px solid #303030;background:#141414;border-radius:999px;padding:7px 14px;font-size:.88rem;font-weight:600;text-decoration:none}.contact:hover{background:#151515;border-color:#5a5a5a}
-main{display:grid;align-items:center;min-width:0;width:min(var(--max),calc(100% - 32px));margin:0 auto}.assistant{display:grid;gap:clamp(14px,3vh,24px);padding:12px 0 24px}
-.stage{display:grid;justify-items:center;isolation:isolate;gap:7px;min-width:0;padding-top:8px}.avatar-name{order:0;font-size:.79rem;letter-spacing:.045em;font-weight:650;color:var(--green)}.scene{width:clamp(132px,27vw,192px);aspect-ratio:1;position:relative;display:grid;place-items:center}.scene::before{position:absolute;content:"";inset:12%;border-radius:50%;background:radial-gradient(circle,#f2e0c522 0,transparent 72%);z-index:-1}.scene::after{position:absolute;content:"";left:34%;right:34%;bottom:7%;height:8%;border-radius:50%;background:#dbd7cc26;filter:blur(5px);z-index:-1}.sprite{width:100%;height:100%;overflow:visible}.pose{display:none}[data-pose=idle] .idle,[data-pose=wave] .waving,[data-pose=think] .thinking{display:block}.wave-hand{transform-origin:46px 32px;animation:wave-hand 1.04s ease-in-out both}.thinking{transform-origin:32px 58px;animation:ponder 2.2s ease-in-out infinite}.greeting,.think-label{display:block;position:relative;width:max-content;max-width:100%;margin:0;border:1px solid #303030;background:#151515;border-radius:18px;box-shadow:0 7px 26px #0000;padding:10px 17px;letter-spacing:-.02em;font-size:clamp(1.03rem,2.9vw,1.28rem);font-weight:625;text-align:center}.greeting::before,.think-label::before{content:"";position:absolute;left:calc(50% - 5px);top:-6px;width:9px;height:9px;transform:rotate(45deg);background:#151515;border-left:1px solid #303030;border-top:1px solid #303030}.think-label{display:none;font-size:.87rem;font-weight:620;color:var(--green);padding:7px 13px}[data-pose=think] .think-label{display:block}[data-pose=think] .greeting,.stage[data-started=true] .greeting{display:none}.stage[data-started=true] .scene{width:clamp(72px,22vh,116px)}.stage[data-started=true]{gap:3px}
-.transcript{overflow:auto;scrollbar-gutter:stable;overscroll-behavior:contain;max-height:min(43svh,475px);padding:4px 12px 4px 0;display:flex;flex-direction:column;gap:17px}.transcript:empty{display:none}.message{max-width:min(91%,68ch);padding:10px 15px;border-radius:17px;overflow-wrap:anywhere;white-space:pre-wrap}.message.user{align-self:flex-end;background:#202020}.message.assistant-reply{align-self:flex-start}.sender{display:block;margin:0 0 3px;color:var(--green);font-weight:680;font-size:.77rem}.sources{display:flex;flex-wrap:wrap;gap:8px;margin-top:9px}.sources a{background:#151515;color:var(--green);border:1px solid #333;border-radius:999px;padding:4px 10px;font-size:.8rem;text-decoration:none}.sources a:hover{border-color:var(--green)}
-.composer{width:100%;min-width:0}.input-row{display:flex;align-items:flex-end;gap:10px;padding:8px 9px 8px 17px;background:#151515;border:1px solid #303030;border-radius:25px;box-shadow:0 6px 26px #0000;transition:box-shadow .18s,border-color .18s}.input-row:focus-within{border-color:#717171;box-shadow:0 8px 31px #ffffff12}.input-row textarea{min-width:0;width:100%;min-height:38px;max-height:132px;field-sizing:content;resize:none;background:none;border:0;color:var(--ink);padding:7px 0;outline:none}.input-row textarea::placeholder{color:#a3a3a3}.send{flex:none;display:grid;place-items:center;width:38px;height:38px;border:0;border-radius:50%;background:#f2f2f2;color:#111}.send:hover:not(:disabled){background:#ccc}.composer-bottom{display:flex;justify-content:space-between;align-items:baseline;min-height:22px;gap:10px;padding:5px 9px 0}.status{font-size:.78rem;color:var(--muted);margin:0}.reset{border:0;background:none;color:var(--muted);padding:0;white-space:nowrap;font-size:.78rem;text-decoration:underline;text-underline-offset:3px}.foot{margin:0 auto 16px;padding:0 16px;color:var(--muted);font-size:.76rem;text-align:center}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 @keyframes wave-hand{0%,100%{transform:rotate(0deg)}21%,63%{transform:rotate(-12deg)}42%,84%{transform:rotate(9deg)}}@keyframes ponder{0%,100%{transform:rotate(0deg)}50%{transform:rotate(-2deg)}}
-@media(max-width:540px){.site-nav{min-height:55px;width:calc(100% - 32px)}.assistant{padding-bottom:8px}.message{padding:8px 12px}.transcript{max-height:39svh}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
 .avatar-motion,.avatar-flip{position:absolute;inset:0;pointer-events:none}.avatar-motion{transform:translate3d(0,0,0)}.avatar-motion.is-returning{transition:transform .32s cubic-bezier(.2,.75,.2,1)}.avatar-flip{transform-origin:50% 54%;transform-style:preserve-3d}.stage[data-tracking=true]{z-index:2}.stage[data-tracking=true] .scene::before,.stage[data-tracking=true] .scene::after{opacity:0}.avatar-flip.is-flipping{animation:li-backflip .96s both}.chat-tools{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:8px 14px;margin-left:auto}.stop-follow{border:1px solid #424242;border-radius:999px;background:#1a1a1a;color:#eee;padding:3px 9px;font-size:.78rem;white-space:nowrap}.stop-follow:hover{border-color:#8a8a8a}
@@ -35,45 +28,79 @@ main{display:grid;align-items:center;min-width:0;width:min(var(--max),calc(100% 
 <link rel="stylesheet" href="page-transition.css">
 </head>
 <body>
-<header class="site-head"><nav class="site-nav" aria-label="Site navigation"><a class="brand" href="./" aria-current="page">Lixiao Kuang</a><a class="contact" href="contact/">Contact</a></nav></header>
+<header class="site-head">
+  <nav class="site-nav" aria-label="Site navigation">
+    <a class="brand" href="./" aria-current="page"><svg width="25" height="24" viewBox="0 0 25 24" aria-hidden="true" fill="currentColor"><path d="M1 3h4v3h3v3h3v6H8v3H5v3H1v-4h3v-3h3v-4H4V7H1zM13 17h11v4H13z"/></svg>Lixiao Kuang</a>
+    <a href="ai/#projects" class="nav-link">Projects</a>
+    <a href="ai/#about" class="nav-link">About</a>
+    <a href="contact/" class="contact">Contact <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg></a>
+  </nav>
+</header>
 <main>
 <section class="assistant" aria-labelledby="assistant-title">
-<div class="stage" id="stage" data-pose="wave" data-started="false">
-<h1 class="sr-only" id="assistant-title">Lixiao - AI</h1><span class="avatar-name" aria-hidden="true">Li</span>
-<div class="avatar-field"><div class="scene"><div class="avatar-motion"><div class="avatar-flip"><svg class="sprite" viewBox="0 0 64 64" aria-hidden="true" shape-rendering="crispEdges">
+<div class="stage" id="stage" data-pose="idle" data-started="false">
+<div class="avatar-field"><div class="scene">
+<a id="meet-li" href="ai/#about" aria-label="About Lixiao Kuang" title="About Li">
+  <span class="initials" aria-hidden="true">LK</span>
+  <canvas width="704" height="544" aria-hidden="true" hidden></canvas>
+</a>
+<div class="avatar-motion"><div class="avatar-flip"><svg class="sprite" viewBox="0 0 64 64" aria-hidden="true" shape-rendering="crispEdges">
 <defs><image id="li-frame" href="data:image/png;base64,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" width="64" height="64" style="image-rendering:pixelated"/><clipPath id="li-crouch-coat"><path d="M20 29H43V40H20Z"/></clipPath><clipPath id="li-shoes"><rect x="24" y="52" width="19" height="8"/></clipPath><clipPath id="li-crouch-head"><rect x="17" y="4" width="29" height="24"/></clipPath><clipPath id="li-raised-clip"><path d="M0 0H64V31H41V34H39V39H38V45H64V64H0Z"/></clipPath></defs>
 <g class="pose idle"><use href="#li-frame"/><path fill="#e8b492" d="M29 23h1v1h4v-1h1v2h-1v1h-5z"/><path fill="#f0c09e" d="M30 24h4v1h-4z"/><path fill="#a66a5b" d="M31 23h2v1h-2z"/></g>
 <g class="pose waving"><use href="#li-frame" clip-path="url(#li-raised-clip)"/><path fill="#e8b492" d="M29 23h1v1h4v-1h1v2h-1v1h-5z"/><path fill="#f0c09e" d="M30 24h4v1h-4z"/><path fill="#a66a5b" d="M31 23h2v1h-2z"/><path fill="#20252a" d="M37 29h4v2h2v2h2v-3h4v5h-1v2h-5v-1h-3v-2h-3z"/><path fill="#777e70" d="M38 30h3v2h2v2h3v-3h2v4h-1v1h-3v-1h-3v-2h-3z"/><path fill="#a1a89a" d="M39 31h1v2h2v1h2v1h-2v-1h-2v-1h-1z"/><g class="wave-hand"><path fill="#191e24" d="M44 31v-2h-1v-2h1v-1h1v-2h4v1h1v4h-1v2h-1v2h-3v-2z"/><path fill="#e2ab88" d="M45 31v-2h-1v-2h2v-2h3v4h-1v2h-1v1h-2z"/><path fill="#f3c6a1" d="M46 26h2v3h-2z"/></g></g>
-<g class="pose thinking"><use href="#li-frame" clip-path="url(#li-raised-clip)"/><path fill="#e8b492" d="M29 23h1v1h4v-1h1v2h-1v1h-5z"/><path fill="#f0c09e" d="M30 24h4v1h-4z"/><path fill="#a66a5b" d="M31 23h2v1h-2z"/><path fill="#22292c" d="M38 29h3v-1h2v-5h4v7h-1v3h-3v2h-5z"/><path fill="#7e887a" d="M39 30h3v-1h2v-4h2v5h-1v2h-3v2h-3z"/><path fill="#a1a89a" d="M40 31h3v-1h1v1h-1v1h-3z"/><path fill="#26262d" d="M42 25v-2h-1v-2h-2v-2h1v-1h3v1h2v2h1v4h-1v1h-2v-1z"/><path fill="#e6b392" d="M42 24v-2h-1v-2h-1v-1h2v1h2v2h1v2h-1v1h-1v-1z"/></g><g class="pose crouch"><g class="tucked-profile"><image href="data:image/png;base64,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" x="0" y="0" width="64" height="64" style="image-rendering:pixelated"/></g></g></svg><div class="run-sprite" aria-hidden="true"></div></div><div class="avatar-bubble" hidden>Hey, You need to give me some time!</div></div></div><div class="touch-plane" aria-hidden="true"></div></div>
-<p id="tag-status" class="tag-status" role="status" hidden></p><p class="greeting">Hi, ask me anything!</p><p class="think-label" aria-hidden="true">Thinking…</p>
+<g class="pose thinking"><use href="#li-frame" clip-path="url(#li-raised-clip)"/><path fill="#e8b492" d="M29 23h1v1h4v-1h1v2h-1v1h-5z"/><path fill="#f0c09e" d="M30 24h4v1h-4z"/><path fill="#a66a5b" d="M31 23h2v1h-2z"/><path fill="#22292c" d="M38 29h3v-1h2v-5h4v7h-1v3h-3v2h-5z"/><path fill="#7e887a" d="M39 30h3v-1h2v-4h2v5h-1v2h-3v2h-3z"/><path fill="#a1a89a" d="M40 31h3v-1h1v1h-1v1h-3z"/><path fill="#26262d" d="M42 25v-2h-1v-2h-2v-2h1v-1h3v1h2v2h1v4h-1v1h-2v-1z"/><path fill="#e6b392" d="M42 24v-2h-1v-2h-1v-1h2v1h2v2h1v2h-1v1h-1v-1z"/></g><g class="pose crouch"><g class="tucked-profile"><image href="data:image/png;base64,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" x="0" y="0" width="64" height="64" style="image-rendering:pixelated"/></g></g></svg><div class="run-sprite" aria-hidden="true"></div></div><div class="avatar-bubble" hidden>Give me a head start!</div></div></div><div class="touch-plane" aria-hidden="true"></div></div>
+<p id="tag-status" class="tag-status" role="status" hidden></p>
+<div class="intro">
+  <h1 id="assistant-title">Ask about Li<span aria-hidden="true" class="caret"></span></h1>
+  <p>Applied AI Engineer at VisionNav Robotics<span class="separator" aria-hidden="true"> · </span><span>Seattle, WA</span></p>
+</div>
+<p class="think-label" aria-hidden="true">Thinking…</p>
 </div>
 <div class="transcript" id="transcript" role="log" aria-live="polite" aria-label="Conversation" tabindex="0"></div>
 <form class="composer" id="composer">
-<label for="question" class="sr-only">Ask a question</label>
-<div class="input-row"><textarea id="question" name="question" rows="1" maxlength="600" required placeholder="Ask anything…" aria-describedby="privacy-note"></textarea><button id="send" class="send" type="submit" aria-label="Send message"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
-<div class="composer-bottom"><p class="status" id="status" role="status"></p><div class="chat-tools"><button class="stop-follow" id="stop-follow" type="button" hidden>Stop following</button><button class="reset" id="reset" type="button" hidden>Clear chat</button></div></div>
+  <label for="question" class="sr-only">Ask a question in English or Chinese</label>
+  <div class="input-row">
+    <button id="commands" class="commands" type="button" aria-label="Browse slash commands" aria-haspopup="listbox" aria-controls="options" aria-expanded="false" title="Commands (/)"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5"/><path d="M14 7 10 17"/></svg></button>
+    <textarea id="question" name="question" rows="1" maxlength="600" required placeholder="Ask about Li’s work, skills, or projects…" aria-describedby="privacy-note keyboard-note" aria-autocomplete="list" aria-controls="options" enterkeyhint="send"></textarea>
+    <button id="send" class="send" type="submit" aria-label="Send message"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <div class="command-menu" id="command-menu" hidden>
+      <div class="menu-head">Commands <span>Esc to close</span></div>
+      <div id="options" role="listbox" aria-label="Commands"></div>
+    </div>
+  </div>
+  <p id="keyboard-note" class="sr-only">Type a slash for commands. Use arrows to choose and Enter to send. Shift and Enter add a line.</p>
+  <div class="composer-bottom">
+    <p class="status" id="status" role="status"></p>
+    <div class="chat-tools">
+      <button class="stop-follow" id="stop-follow" type="button" hidden>Stop following</button>
+      <button class="reset" id="reset" type="button" hidden>Clear chat</button>
+    </div>
+  </div>
+  <div class="starters" id="starters" aria-label="Suggested questions">
+    <button type="button" data-prompt="How did Li go from field robotics to AI?"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16v-4a3 3 0 0 1 3-3h6a3 3 0 0 0 3-3V3m-3 3 3-3 3 3"/><circle cx="4" cy="16" r="2"/></svg>From robotics to AI</button>
+    <button type="button" data-prompt="What is the Parts Quotation Desk?"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="3" width="16" height="13" rx="2.4"/><path d="m8 7 5 2.7-5 2.8z"/></svg>Explore a demo</button>
+    <button type="button" data-prompt="What is Li’s career history?"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="6" width="16" height="11" rx="2"/><path d="M7 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M2 10q8 3 16 0M10 10v3"/></svg>Work experience</button>
+  </div>
 </form>
 </section>
 </main>
-<footer id="privacy-note" class="foot"><label style="display:inline-flex;align-items:center;gap:.45rem;"><input type="checkbox" id="cloud-consent" style="accent-color:#eee;"> Allow eligible questions to be sent to OpenAI</label><br>Please don’t share private information.</footer>
+<footer id="privacy-note" class="foot">
+  <label><input type="checkbox" id="cloud-consent">Allow eligible questions to be sent to OpenAI</label>
+  <span>AI assistant · Please keep personal information private.</span>
+</footer>
 <div id="avatar-layer" class="avatar-layer" aria-hidden="true"></div>
 <div id="tag-timer" class="tag-timer" aria-hidden="true" hidden><span>Give Li a head start</span><strong>3</strong></div>
+<script src="li-avatar.js"></script>
 <script>
 (() => {
   'use strict';
   const api = location.hostname === 'chat.lixiaok.com' ? '/v1/chat' : 'https://api.lixiaok.com/v1/chat';
   const transcript=document.querySelector('#transcript'), composer=document.querySelector('#composer'), question=document.querySelector('#question');
   const send=document.querySelector('#send'), reset=document.querySelector('#reset'), status=document.querySelector('#status');
-  const known=new Map([['/ai/','Applied AI projects'],['/engineer/','Project Engineering'],['/games/','Game portfolio'],['/contact/','Contact Lixiao']]);
   const stage=document.querySelector('#stage'), layer=document.querySelector('#avatar-layer');
   function setPose(pose){stage.dataset.pose=pose;layer.dataset.pose=pose;}
   const motion=matchMedia('(prefers-reduced-motion: reduce)');
   setPose('idle');
-  if(!motion.matches) {
-    setPose('idle');
-    setTimeout(()=>{if(stage.dataset.pose==='idle'&&stage.dataset.started==='false')setPose('wave');},280);
-    setTimeout(()=>{if(stage.dataset.pose==='wave')setPose('idle');},1410);
-  }
   const scene=stage.querySelector('.scene'), mover=stage.querySelector('.avatar-motion'), flip=stage.querySelector('.avatar-flip');
   const stopFollow=document.querySelector('#stop-follow'), nav=document.querySelector('.site-head');
   const field=stage.querySelector('.avatar-field'), plane=stage.querySelector('.touch-plane');
@@ -244,7 +271,7 @@ main{display:grid;align-items:center;min-width:0;width:min(var(--max),calc(100% 
     tagTimer.hidden=true;say.hidden=true;flip.classList.remove('is-hiding','is-rising');flip.classList.remove('is-running');scene.append(mover);mover.style.removeProperty('left');mover.style.removeProperty('top');mover.style.removeProperty('width');mover.style.removeProperty('height');mover.style.transform='translate3d(0,0,0)';
   }
   function finishFlip(){
-    clearTimeout(flipTimer);flipTimer=0;flipping=false;flip.classList.remove('is-flipping');wakeTrack();
+    clearTimeout(flipTimer);flipTimer=0;flipping=false;scene.classList.remove('show-flip');flip.classList.remove('is-flipping');wakeTrack();
   }
   flip.addEventListener('animationend',e=>{if(e.animationName==='li-backflip')finishFlip();});
   stopFollow.addEventListener('click',()=>stopTracking());
@@ -276,35 +303,183 @@ main{display:grid;align-items:center;min-width:0;width:min(var(--max),calc(100% 
     }
     if(flipping)return;
     flipping=true;if(frame)cancelAnimationFrame(frame);frame=0;lastT=null;
-    flip.classList.remove('is-running');flip.classList.remove('is-hiding','is-rising');flip.classList.add('is-flipping');flipTimer=setTimeout(finishFlip,1150);
+    flip.classList.remove('is-running');flip.classList.remove('is-hiding','is-rising');scene.classList.add('show-flip');flip.classList.add('is-flipping');flipTimer=setTimeout(finishFlip,1150);
   }
-  let history=[],pending=false;
-  const secure=location.protocol==='https:' || location.hostname==='127.0.0.1' || location.hostname==='localhost';
-  if(!secure){send.disabled=true;question.disabled=true;status.textContent='Chat is disabled on this unencrypted page.';}
-  function offerLinks(sources) {
-    const links=new Set();
-    for (const entry of (Array.isArray(sources)?sources.slice(0,6):[])) {
-      try { const u=new URL(entry.url,'https://lixiaok.com'); const path=u.pathname.replace(/\/+$/,'')+'/';
-        if (u.origin==='https://lixiaok.com' && known.has(path)) links.add(path);
-      } catch {}
+  const li=window.LiAvatar?.create({stage,scene,question,motion});
+  const commands=document.querySelector('#commands'), menu=document.querySelector('#command-menu');
+  const options=document.querySelector('#options'), starters=document.querySelector('#starters');
+  const pages=new Map([
+    ['/ai/', 'Applied AI projects'], ['/ai/#about','About Li'], ['/ai/#experience','Experience'],
+    ['/ai/#projects','Explore all demos'], ['/ai/#demo-quote','Try the Quotation Desk'],
+    ['/ai/#demo-copilot','Try AGV Copilot'], ['/ai/#demo-workbench','Open the Workbench'],
+    ['/ai/#demo-orders','Try the PO Tracker'], ['/ai/#demo-academy','Try Training Academy'],
+    ['/engineer/','Project engineering'], ['/engineer/#field-projects','See field projects'],
+    ['/engineer/#full-deployment','Houston deployment'], ['/engineer/#forklift-poc','Detroit proof of concept'],
+    ['/engineer/#automate','Automate 2026'], ['/contact/','Contact Li'],
+    ['/games/','Game portfolio'], ['/games/projects.html','Explore game projects'], ['/games/about.html','Game design'],
+    ['https://github.com/Snowey1110','Li on GitHub']
+  ]);
+  const shortcuts=[
+    ['about','Meet Lixiao Kuang','Who is Lixiao Kuang?'],
+    ['work','Explore Li’s AI projects','What has Li built with AI?'],
+    ['career','From field robotics to AI','How did Li go from field robotics to AI?'],
+    ['skills','Languages and tools','Which programming languages does Li use?'],
+    ['education','Degrees and schools','Where did Li study?'],
+    ['compare','Compare two AI tools','Compare AGV Copilot and the Parts Quotation Desk'],
+    ['demo','Try a quotation demo','What is the Parts Quotation Desk?'],
+    ['robotics','Explore field projects','What did Li do in robotics?'],
+    ['games','Discover Li’s games','What games did Li make?'],
+    ['contact','Get in touch','How can I contact Li?'],
+    ['github','Find public code','Show me Li’s GitHub'],
+    ['flip','Do a backflip','Do a backflip'],
+    ['follow','Follow my cursor','Follow my cursor'],
+    ['tag','Play tag',"Let's play tag!"],
+    ['stop','Stop the avatar','Stop following my cursor'],
+    ['clear','Clear this conversation',null]
+  ];
+  // Every suggested question is reviewed locally. API text cannot run an action.
+  const prompts={
+    intro:['Who is Li?','Li 是谁？'],
+    education:['Where did Li study?','Li 在哪里读书？'],
+    stack:['What skills does Li use?','Li 擅长哪些技术？'],
+    career:['How did Li move from robotics to AI?','Li 是怎么从机器人转到 AI 的？'],
+    field:['What did Li do in Houston?','Li 在休斯敦做了什么？'],
+    teach:['What did Li teach?','Li 教过什么？'],
+    cpp:['How did Li use C++?','Li 用 C++ 做过什么？'],
+    games:['Which games did Li make?','Li 做过哪些游戏？'],
+    compare:['Compare AGV Copilot and the PO Tracker','对比 AGV Copilot 和 PO Tracker'],
+    quote:['What is the Parts Quotation Desk?','什么是配件报价台？'],
+    copilot:['What is AGV Copilot?','AGV Copilot 是什么？'],
+    ai:['What AI tools has Li built?','Li 做过哪些 AI 工具？'],
+    more:['Tell me more','详细说说'],
+    git:['Show me Li’s GitHub','看看 Li 的 GitHub'],
+    mentor:['How does Training Academy work?','培训平台怎么工作？']
+  };
+  const next={
+    overview:['career','education'], ai:['quote','compare'], skills:['cpp','education'],
+    career:['field','ai'], transition:['field','ai'], engineering:['field','career'], education:['cpp','teach'],
+    teaching:['mentor','education'], deployment:['more','career'], games:['cpp','git'],
+    kapok:['more','games'], github:['games','ai'], contact:[], quotation:['more','copilot'],
+    copilot:['more','quote'], academy:['more','teach'], workbench:['more','compare'], tracking:['more','quote']
+  };
+  const secure=location.protocol==='https:' || ['127.0.0.1','localhost'].includes(location.hostname);
+  let history=[], pending=false, selection=0, matches=[], active=null;
+  if(!secure){
+    question.disabled=send.disabled=commands.disabled=true;
+    status.textContent='Chat is disabled on this unencrypted page.';
+    starters.hidden=true;
+  }
+  if(smallArena.matches)question.placeholder='Ask about Li…';
+  function safePath(entry){
+    try {
+      const u=new URL(entry.url,'https://lixiaok.com');
+      if(u.origin==='https://lixiaok.com') {
+        const full=u.pathname+(entry.anchor?'#'+entry.anchor:u.hash);
+        return pages.has(full)?full:u.pathname;
+      }
+      if(u.href==='https://github.com/Snowey1110')return u.href;
+    }catch{}
+  }
+  function append(kind,value,sources=[],asked=''){
+    const msg=document.createElement('div');
+    msg.className='message '+(kind==='user'?'user':'assistant-reply');
+    const who=document.createElement('span');
+    who.className='sender';
+    who.textContent=kind==='user'?'You':'Li’s AI guide';
+    msg.append(who,document.createTextNode(value));
+    const links=document.createElement('div');
+    links.className='sources';
+    const paths=new Set(sources.map(safePath).filter(path=>pages.has(path)));
+    for(const path of paths){
+      const a=document.createElement('a');
+      a.href=path;a.textContent=pages.get(path);links.append(a);
     }
-    return [...links].slice(0,4);
-  }
-  function append(kind,value,paths=[]) {
-    const msg=document.createElement('div');msg.className='message '+(kind==='user'?'user':'assistant-reply');
-    const who=document.createElement('span');who.className='sender';who.textContent=kind==='user'?'You':'Lixiao - AI';msg.append(who,document.createTextNode(value));
-    if(paths.length){
-      const sources=document.createElement('span');sources.className='sources';sources.setAttribute('aria-label','Portfolio pages');
-      for(const p of paths){if(!known.has(p))continue;const a=document.createElement('a');a.href=p;a.textContent=known.get(p);sources.append(a);}
-      msg.append(sources);
+    if(links.childElementCount)msg.append(links);
+    if(paths.size && !sources.some(s=>s.topic==='contact')){
+      const row=document.createElement('div');
+      row.className='followups';
+      const topic=sources[0]?.topic;
+      const chinese=/[\u3400-\u9fff]/.test(value);
+      const keys=topic!=='transition' && sources.length===2 && sources[1].topic!=='contact' ? ['more','stack'] :
+        (Object.hasOwn(next,topic)?next[topic]:['more','ai']);
+      for(const key of keys){
+        const prompt=prompts[key][Number(chinese)];
+        if(prompt===asked || (key==='more' && /tell me more|详细说说/i.test(asked)))continue;
+        const btn=document.createElement('button');btn.type='button';btn.textContent=prompt;
+        btn.addEventListener('click',()=>run(prompt));row.append(btn);
+      }
+      if(row.childElementCount)msg.append(row);
     }
-    transcript.append(msg);transcript.scrollTop=transcript.scrollHeight;reset.hidden=false;
+    transcript.append(msg);reset.hidden=false;
+    // Begin at the start of a long reply, keeping its first line readable.
+    const offset=msg.getBoundingClientRect().top-transcript.getBoundingClientRect().top;
+    transcript.scrollTop+=Math.max(0,offset-6);
   }
-  function busy(state) {
-    pending=state;stage.dataset.pending=String(state);send.disabled=state;reset.disabled=state;transcript.setAttribute('aria-busy',String(state));
+  function closeMenu(){
+    menu.hidden=true;commands.setAttribute('aria-expanded','false');
+    question.removeAttribute('aria-activedescendant');matches=[];
+  }
+  function select(index){
+    selection=(index+matches.length)%matches.length;
+    Array.from(options.children).forEach((el,i)=>el.setAttribute('aria-selected',String(i===selection)));
+    const el=options.children[selection];
+    question.setAttribute('aria-activedescendant',el.id);
+    options.scrollTop+=Math.min(0,el.offsetTop-options.scrollTop-options.offsetTop)
+      +Math.max(0,el.offsetTop-options.scrollTop-options.offsetTop+el.offsetHeight-options.clientHeight);
+  }
+  function choose(index){
+    const cmd=matches[index];if(!cmd)return;
+    closeMenu();if(question.value.startsWith('/'))question.value='';
+    if(cmd[2]===null){resetChat();return;}
+    run(cmd[2]);
+  }
+  function showMenu(filter=''){
+    if(pending || !secure)return;
+    // Keep the original game commands available only on explicit request.
+    const gameShortcuts=['tag','follow','flip','stop'];
+    matches=shortcuts.filter(([key])=>key.startsWith(filter.toLowerCase()) &&
+      (!gameShortcuts.includes(key)||filter.toLowerCase()===key));
+    const exact=matches.findIndex(([key])=>key===filter.toLowerCase());
+    if(exact>0)matches.unshift(...matches.splice(exact,1));
+    if(!matches.length){closeMenu();return;}
+    options.replaceChildren();
+    matches.forEach(([key,label],i)=>{
+      const el=document.createElement('div');el.setAttribute('role','option');el.id='cmd-'+key;
+      const code=document.createElement('code');code.textContent='/'+key;
+      el.append(code,document.createTextNode(label));
+      el.addEventListener('click',()=>choose(i));options.append(el);
+    });
+    menu.hidden=false;commands.setAttribute('aria-expanded','true');
+    const available=question.getBoundingClientRect().top-(window.visualViewport?.offsetTop||0)-84;
+    options.style.maxHeight='min(280px, '+Math.max(90,available)+'px)';
+    select(0);
+  }
+  function updateCommands(){
+    const m=question.value.match(/^\/([a-z]*)$/i);
+    if(m)showMenu(m[1]);else closeMenu();
+  }
+  commands.addEventListener('click',()=>{
+    const closed=menu.hidden;
+    question.focus({preventScroll:true});
+    if(closed)showMenu();else closeMenu();
+  });
+  document.addEventListener('pointerdown',e=>{if(!e.target.closest('.input-row'))closeMenu()});
+  question.addEventListener('input',e=>{if(!e.isComposing)updateCommands()});
+  question.addEventListener('keydown',e=>{
+    if(e.isComposing||e.keyCode===229)return;
+    if(!menu.hidden){
+      if(e.key==='Escape'){e.preventDefault();e.stopPropagation();closeMenu();return;}
+      if(e.key==='Tab'){closeMenu();return;}
+      if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();select(selection+(e.key==='ArrowUp'?-1:1));return;}
+      if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();choose(selection);return;}
+    }
+    if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();composer.requestSubmit();}
+  });
+  function busy(state){
+    pending=state;stage.dataset.pending=String(state);
+    send.disabled=commands.disabled=state;transcript.setAttribute('aria-busy',String(state));
     setPose(state?'think':'idle');
-    status.classList.toggle('sr-only',state);
-    status.textContent=state?'Thinking…':'';
+    status.classList.toggle('sr-only',state);status.textContent=state?'Thinking…':'';
   }
   function isVerbalTag(message) {
     // Match only the in-round tag utterances accepted by avatar_dispatch.
@@ -313,39 +488,64 @@ main{display:grid;align-items:center;min-width:0;width:min(var(--max),calc(100% 
       || /^(?:抓到你了|捉到你了)[,\s]*(?:轮到你(?:抓|追)我(?:了)?)?[。.!?！？]*$/u.test(normalized);
   }
   async function run(message) {
-    message=message.trim();if(!secure||pending||!message||message.length>600)return;
-    if (mode==='tag' && !isVerbalTag(message)) { stopTracking(); finishFlip(); }
-    const context=history.slice(-4);
+    message=message.trim();
+    if(!secure||pending||!message||message.length>600)return;
+    closeMenu();
+    if(mode==='tag'&&!isVerbalTag(message)){stopTracking();finishFlip();}
+    const context=history.slice(-8);
     const cloudConsent=document.querySelector('#cloud-consent').checked;
-    append('user',message);question.value='';busy(true);
+    transcript.querySelector('.followups')?.remove();
+    starters.hidden=true;stage.dataset.started='true';
+    if(question.value.trim()===message)question.value='';
+    busy(true);append('user',message);
     let action=null;
-    const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),65000);
+    const controller=new AbortController();active=controller;
+    const timer=setTimeout(()=>controller.abort(),48000);
     try{
-      const response=await fetch(api,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message,history:context,cloud_consent:cloudConsent}),signal:controller.signal,credentials:'omit',referrerPolicy:'no-referrer'});
-      if(response.status===429){
-        const limit=await response.json().catch(()=>null);
-        if(limit?.code==='daily_ip_limit'){append('assistant','Daily limit reached for this connection. Try again after midnight Eastern time.');if(!question.value)question.value=message;return;}
-        throw new Error('busy');
-      }
+      const response=await fetch(api,{method:'POST',headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({message,history:context,cloud_consent:cloudConsent}),
+        signal:controller.signal,credentials:'omit',referrerPolicy:'no-referrer'});
+      const data=await response.json().catch(()=>null);
+      if(controller!==active)return;
+      if(response.status===429)throw new Error(data?.code==='daily_ip_limit'?'daily':'wait');
       if(response.status===503)throw new Error('busy');
-      if(!response.ok)throw new Error('offline');
-      const data=await response.json();
-      if(typeof data.reply!=='string'||!data.reply.trim())throw new Error('offline');
+      if(!response.ok||typeof data?.reply!=='string'||!data.reply.trim())throw new Error('offline');
       const reply=data.reply.trim().slice(0,3000);
+      const sources=Array.isArray(data.sources)?data.sources.slice(0,2).filter(s=>typeof s?.url==='string'):[];
       action=data.avatar_action;
-      append('assistant',reply,offerLinks(data.sources));
-      history.push({role:'user',content:message},{role:'assistant',content:reply.slice(0,600)});
-      history=history.slice(-4);
+      busy(false);append('assistant',reply,sources,message);
+      if(!action)li?.respond();
+      history.push({role:'user',content:message.slice(0,160)},{role:'assistant',content:reply.slice(0,140)});
+      history=history.slice(-8);
     }catch(error){
-      append('assistant',error.message==='busy'?'The AI is handling another request. Try again in a moment.':'The AI is unavailable right now. Please try again in a moment.');
+      if(controller!==active)return;
+      busy(false);
+      const reason={daily:'The daily limit for this connection resets at midnight Eastern time.',
+        wait:'Please wait a minute before asking another question.',busy:'The assistant is busy. Please try again shortly.'};
+      append('assistant',reason[error.message]||'I can’t connect right now. You can still explore Li’s portfolio below.',
+        [{url:'/ai/',anchor:'projects',topic:'contact'},{url:'/ai/',anchor:'about',topic:'contact'}]);
       if(!question.value)question.value=message;
-    }finally{clearTimeout(timer);busy(false);if(action!==null)avatarAction(action);stage.dataset.started='true';}
+    }finally{
+      clearTimeout(timer);
+      if(controller===active){active=null;if(action)avatarAction(action);}
+    }
   }
-  composer.addEventListener('submit',e=>{e.preventDefault();run(question.value);});
-  question.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();composer.requestSubmit();}});
-  reset.addEventListener('click',()=>{if(pending)return;history=[];stopTracking();finishFlip();transcript.replaceChildren();question.value='';reset.hidden=true;stage.dataset.started='false';setPose('idle');question.focus();});
+  function resetChat(){
+    active?.abort();active=null;busy(false);closeMenu();
+    history=[];stopTracking();finishFlip();li?.reset();transcript.replaceChildren();question.value='';
+    reset.hidden=true;starters.hidden=false;stage.dataset.started='false';question.focus();
+  }
+  composer.addEventListener('submit',e=>{
+    e.preventDefault();
+    if(!menu.hidden&&question.value.startsWith('/'))choose(selection);
+    else run(question.value);
+  });
+  reset.addEventListener('click',resetChat);
+  starters.addEventListener('click',e=>{
+    const prompt=e.target.closest('button')?.dataset.prompt;
+    if(prompt)run(prompt);
+  });
 })();
 </script>
 </body>
 </html>
-
